@@ -347,7 +347,7 @@ let inspirationFilter='All';
 let inspirationKind='All';
 function inspirationCard(x,index){
  const saved=inspirationSaved.includes(x.id),height=[245,310,205,285,225,330,260,300,215,275][index%10];
- return '<article class="pin-card"><button class="pin-image" onclick="toggleInspiration(\\''+x.id+'\\')" aria-label="'+(saved?'Remove saved inspiration':'Save inspiration')+'"><img src="'+x.img+'" alt="'+x.name+'" loading="lazy" style="height:'+height+'px" onerror="this.parentElement.parentElement.style.display=\\'none\\'"><span class="pin-save '+(saved?'saved':'')+'">'+(saved?'♥':'＋ Save')+'</span><span class="pin-style">'+(x.kind==='Outfits'?x.style:x.kind+' · '+x.style)+'</span></button><div class="pin-caption"><b>'+x.name+'</b><small>'+x.desc+'</small></div></article>';
+ return '<article class="pin-card"><button class="pin-image" onclick="toggleInspiration(\''+x.id+'\')" aria-label="'+(saved?'Remove saved inspiration':'Save inspiration')+'"><img src="'+x.img+'" alt="'+x.name+'" loading="lazy" style="height:'+height+'px" onerror="this.parentElement.parentElement.style.display=\'none\'"><span class="pin-save '+(saved?'saved':'')+'">'+(saved?'♥':'＋ Save')+'</span><span class="pin-style">'+(x.kind==='Outfits'?x.style:x.kind+' · '+x.style)+'</span></button><div class="pin-caption"><b>'+x.name+'</b><small>'+x.desc+'</small></div></article>';
 }
 function renderInspiration(){
  const grid=document.getElementById('inspirationGrid');if(!grid)return;
