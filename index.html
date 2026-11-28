@@ -54,7 +54,7 @@ function persist(){localStorage.setItem('sl_wardrobe',JSON.stringify(wardrobe));
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);if(id==='profile')renderProfile();if(id==='calendar')renderCalendar()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 function openModal(id){document.getElementById(id).classList.add('show')}function closeModal(id){document.getElementById(id).classList.remove('show')}
-function visual(symbol,tag='',img=''){return '<div class="visual '+(img?'has-image':'')+'">'+(img?'<img class="product-image" src="'+img+'" alt="Fashion product image" loading="lazy" onerror="this.remove();this.parentElement.classList.remove(\\'has-image\\')">':'<span class="symbol">'+symbol+'</span>')+'<span class="tag">'+tag+'</span></div>'}
+function visual(symbol,tag='',img=''){return '<div class="visual '+(img?'has-image':'')+'">'+(img?'<img class="product-image" src="'+img+'" alt="Fashion product image" loading="lazy" onerror="this.remove();this.parentElement.classList.remove(\'has-image\')">':'<span class="symbol">'+symbol+'</span>')+'<span class="tag">'+tag+'</span></div>'}
 function productCard(p){
  let on=favorites.includes(p.id);
  return `<article class="card" role="button" tabindex="0" onclick="openProduct('${p.id}')" onkeydown="if(event.key==='Enter')openProduct('${p.id}')">`+
