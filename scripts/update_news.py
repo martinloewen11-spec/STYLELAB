@@ -66,6 +66,30 @@ def extract_image(item, description):
     match = re.search(r'<img[^>]+src=["\']([^"\']+)', description or "", re.I)
     return html.unescape(match.group(1)) if match else ""
 
+def extract_page_image(link):
+    """Use the publisher's Open Graph image when the RSS entry has no image."""
+    try:
+        request = urllib.request.Request(
+            link,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; STYLELAB-NewsBot/1.0)"},
+        )
+        with urllib.request.urlopen(request, timeout=12) as response:
+            page = response.read(600000).decode("utf-8", errors="ignore")
+        patterns = [
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)',
+        ]
+        for pattern in patterns:
+            match = re.search(pattern, page, re.I)
+            if match:
+                image = html.unescape(match.group(1).strip())
+                if image.startswith("https://"):
+                    return image
+    except Exception as exc:
+        print(f"No article image for {link}: {exc}")
+    return ""
+
 def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
@@ -102,6 +126,8 @@ def main():
             published_raw = get_text(entry, ["pubDate", "published", "updated", f"{ATOM}published", f"{ATOM}updated"])
             published = parse_date(published_raw).isoformat()
             image = extract_image(entry, summary_raw)
+            if not image:
+                image = extract_page_image(link)
             item_id = hashlib.sha256(link.encode("utf-8")).hexdigest()[:16]
             if item_id not in by_id:
                 added += 1
