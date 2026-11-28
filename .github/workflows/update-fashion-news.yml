@@ -1,0 +1,33 @@
+name: Update STYLELAB fashion news
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Collect fashion news
+        run: python scripts/update_news.py
+      - name: Save updated news
+        run: |
+          if ! git diff --quiet -- data/news.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/news.json
+            git commit -m "Update daily fashion news"
+            git push
+          else
+            echo "No new fashion stories. Keeping the previous news."
+          fi
