@@ -371,26 +371,26 @@ function renderOutfits(){document.getElementById('outfitList').innerHTML=outfits
 function deleteOutfit(id){outfits=outfits.filter(x=>x.id!==id);persist()}
 
 const inspirationLooks=[
- {id:'look-street',name:'Urban Streetwear',style:'Streetwear',img:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=85',desc:'Layered silhouettes and statement sneakers.'},
- {id:'look-minimal',name:'Minimal Monochrome',style:'Minimal',img:'https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=900&q=85',desc:'Clean shapes and neutral tones.'},
- {id:'look-tech',name:'Technical Layers',style:'Techwear',img:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=85',desc:'Functional details and modern layers.'},
- {id:'look-oldmoney',name:'Quiet Classics',style:'Old Money',img:'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900&q=85',desc:'Polished essentials and timeless styling.'},
- {id:'look-y2k1',name:'Y2K Street Look',style:'Y2K',img:'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=85',desc:'Playful proportions and early-2000s energy.'},
- {id:'look-skater1',name:'Skatepark Uniform',style:'Skater',img:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=85&sat=-35',desc:'Loose fits, graphic layers and skate shoes.'},
- {id:'look-gorpcore1',name:'Outdoor Utility',style:'Gorpcore',img:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=85&sat=-30',desc:'Outdoor-inspired jackets and functional pieces.'},
- {id:'look-casual1',name:'Everyday Essentials',style:'Casual',img:'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=900&q=85',desc:'Easy everyday outfits with simple basics.'},
- {id:'look-sporty1',name:'Sportstyle Mix',style:'Sporty',img:'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900&q=85&sat=-20',desc:'Athletic references with everyday pieces.'},
- {id:'look-vintage1',name:'Vintage Layers',style:'Vintage',img:'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=900&q=85',desc:'Retro textures, denim and relaxed fits.'},
- {id:'look-workwear1',name:'Modern Workwear',style:'Workwear',img:'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=900&q=85',desc:'Utility jackets, durable fabrics and denim.'},
- {id:'look-minimal2',name:'Neutral Layers',style:'Minimal',img:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=85',desc:'Soft neutrals and simple layering.'},
- {id:'look-street2',name:'City Uniform',style:'Streetwear',img:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=900&q=85',desc:'Modern city styling and relaxed proportions.'},
- {id:'look-oldmoney2',name:'Classic Weekend',style:'Old Money',img:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=85&sat=-55',desc:'Understated pieces for a refined casual look.'},
- {id:'look-y2k2',name:'Y2K Denim',style:'Y2K',img:'https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=900&q=85',desc:'Denim-led styling with a nostalgic edge.'},
- {id:'look-gorpcore2',name:'Trail to City',style:'Gorpcore',img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900&q=85',desc:'Technical outerwear for city-ready outfits.'},
- {id:'look-casual2',name:'Relaxed Weekend',style:'Casual',img:'https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=900&q=85',desc:'Comfortable layers and effortless basics.'},
- {id:'look-sporty2',name:'Modern Athletics',style:'Sporty',img:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=85',desc:'Sport-inspired shapes and clean sneakers.'},
- {id:'look-vintage2',name:'Denim Archive',style:'Vintage',img:'https://images.unsplash.com/photo-1544441893-675973e31985?w=900&q=85',desc:'Classic denim and timeless vintage details.'},
- {id:'look-tech2',name:'Dark Utility',style:'Techwear',img:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=85&sat=-75',desc:'Dark tones, utility details and sharp silhouettes.'}
+ {id:'look-street',name:'Urban Streetwear',style:'Streetwear',img:'https://i.pinimg.com/originals/e0/cf/c2/e0cfc2c3616e5fd3dae163e966980cc3.jpg',desc:'Layered silhouettes and statement sneakers.'},
+ {id:'look-minimal',name:'Minimal Monochrome',style:'Minimal',img:'https://i.pinimg.com/736x/3e/33/3d/3e333deb46c05c734487d19b42e2744f.jpg',desc:'Clean shapes and neutral tones.'},
+ {id:'look-tech',name:'Technical Layers',style:'Techwear',img:'https://n.sinaimg.cn/sinacn11/768/w1074h1294/20181130/91c8-hpevhcm4499591.jpg',desc:'Functional details and modern layers.'},
+ {id:'look-oldmoney',name:'Quiet Classics',style:'Old Money',img:'https://mediaslide-europe.storage.googleapis.com/newgeneration/pictures/1367/14028/large-1750757987-77bd8ec05e07530fd2ad23dfcc5472b9.jpg',desc:'Polished essentials and timeless styling.'},
+ {id:'look-y2k1',name:'Y2K Street Look',style:'Y2K',img:'https://z-shopping.c.yimg.jp/282/104326282/104326282b_b_08_500.jpg',desc:'Playful proportions and early-2000s energy.'},
+ {id:'look-skater1',name:'Skatepark Uniform',style:'Skater',img:'https://img01.ztat.net/outfit/9a6d32585269423690e0b5502663d295/21f57817ca964c4887cd366771583d09.jpg?imwidth=600',desc:'Loose fits, graphic layers and skate shoes.'},
+ {id:'look-gorpcore1',name:'Outdoor Utility',style:'Gorpcore',img:'https://cdn.shopify.com/s/files/1/0066/0360/4086/files/baf96c1e0ae9443094685fe56fcff2c8.jpg?v=1755828945',desc:'Outdoor-inspired jackets and functional pieces.'},
+ {id:'look-casual1',name:'Everyday Essentials',style:'Casual',img:'https://i.pinimg.com/originals/9b/e9/d6/9be9d64423525b679748a9b75bdcb01a.jpg',desc:'Easy everyday outfits with simple basics.'},
+ {id:'look-sporty1',name:'Sportstyle Mix',style:'Sporty',img:'https://i.pinimg.com/originals/e0/cf/c2/e0cfc2c3616e5fd3dae163e966980cc3.jpg',desc:'Athletic references with everyday pieces.'},
+ {id:'look-vintage1',name:'Vintage Layers',style:'Vintage',img:'https://mediaslide-europe.storage.googleapis.com/newgeneration/pictures/1367/14028/large-1750757987-77bd8ec05e07530fd2ad23dfcc5472b9.jpg',desc:'Retro textures, denim and relaxed fits.'},
+ {id:'look-workwear1',name:'Modern Workwear',style:'Workwear',img:'https://n.sinaimg.cn/sinacn11/768/w1074h1294/20181130/91c8-hpevhcm4499591.jpg',desc:'Utility jackets, durable fabrics and denim.'},
+ {id:'look-minimal2',name:'Neutral Layers',style:'Minimal',img:'https://i.pinimg.com/736x/3e/33/3d/3e333deb46c05c734487d19b42e2744f.jpg',desc:'Soft neutrals and simple layering.'},
+ {id:'look-street2',name:'City Uniform',style:'Streetwear',img:'https://img01.ztat.net/outfit/9a6d32585269423690e0b5502663d295/21f57817ca964c4887cd366771583d09.jpg?imwidth=600',desc:'Modern city styling and relaxed proportions.'},
+ {id:'look-oldmoney2',name:'Classic Weekend',style:'Old Money',img:'https://i.pinimg.com/originals/9b/e9/d6/9be9d64423525b679748a9b75bdcb01a.jpg',desc:'Understated pieces for a refined casual look.'},
+ {id:'look-y2k2',name:'Y2K Denim',style:'Y2K',img:'https://z-shopping.c.yimg.jp/282/104326282/104326282b_b_08_500.jpg',desc:'Denim-led styling with a nostalgic edge.'},
+ {id:'look-gorpcore2',name:'Trail to City',style:'Gorpcore',img:'https://cdn.shopify.com/s/files/1/0066/0360/4086/files/baf96c1e0ae9443094685fe56fcff2c8.jpg?v=1755828945',desc:'Technical outerwear for city-ready outfits.'},
+ {id:'look-casual2',name:'Relaxed Weekend',style:'Casual',img:'https://i.pinimg.com/736x/3e/33/3d/3e333deb46c05c734487d19b42e2744f.jpg',desc:'Comfortable layers and effortless basics.'},
+ {id:'look-sporty2',name:'Modern Athletics',style:'Sporty',img:'https://i.pinimg.com/originals/e0/cf/c2/e0cfc2c3616e5fd3dae163e966980cc3.jpg',desc:'Sport-inspired shapes and clean sneakers.'},
+ {id:'look-vintage2',name:'Denim Archive',style:'Vintage',img:'https://mediaslide-europe.storage.googleapis.com/newgeneration/pictures/1367/14028/large-1750757987-77bd8ec05e07530fd2ad23dfcc5472b9.jpg',desc:'Classic denim and timeless vintage details.'},
+ {id:'look-tech2',name:'Dark Utility',style:'Techwear',img:'https://i.pinimg.com/originals/9b/e9/d6/9be9d64423525b679748a9b75bdcb01a.jpg',desc:'Dark tones, utility details and sharp silhouettes.'}
 ];
 
 const inspirationPieces=[
