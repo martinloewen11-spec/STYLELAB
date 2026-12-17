@@ -260,6 +260,143 @@ h2{font-size:27px;letter-spacing:-1px}.sectionhead{margin:30px 0 15px}
 }
 @media(min-width:851px){.bottom{top:auto;bottom:15px;left:0;right:0}.nav{width:min(590px,100%)}}
 
+
+/* STYLELAB 2.0 — premium streetwear editorial system */
+:root{color-scheme:dark;--bg:#080909;--panel:#111414;--panel2:#191e1c;--line:#29312d;--muted:#9aa59e;--white:#f5f7f4;--accent:#c8ff00;--glow:#c8ff0020}
+html,body{background:var(--bg);color:var(--white)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.25px}
+.app{max-width:1380px;margin:0 auto;padding:0 34px 70px 116px}
+.top{height:82px;border-bottom:1px solid #252c28;background:rgba(8,9,9,.92);backdrop-filter:blur(20px)}
+.logo{font-size:23px;letter-spacing:4px;font-weight:950}
+.iconbtn{width:42px;height:42px;padding:0;border-radius:50%;font-size:17px}
+.page{padding-top:32px}
+.eyebrow{font-size:9px;letter-spacing:2.2px;text-transform:uppercase;color:var(--accent);font-weight:850}
+.hero{padding:30px 0 24px}
+.hero h1{font-size:clamp(42px,6.6vw,76px);line-height:.96;letter-spacing:-4px;font-weight:950;margin:13px 0}
+.hero p{font-size:14px;line-height:1.7;color:#aab3ad;max-width:560px}
+h2{font-size:25px;letter-spacing:-1.1px;font-weight:850}
+.sectionhead{margin:34px 0 16px}
+.card,.panel,.feature,.stat{background:#111414;border:1px solid #29312d;border-radius:15px;box-shadow:0 12px 30px #0002}
+.card{overflow:hidden}
+.cardbody{padding:15px 16px}
+.cardbody h3{font-size:14px;font-weight:850;letter-spacing:-.25px}
+.cardbody p{font-size:11px;line-height:1.55;color:#9aa59e}
+.visual{background:#1b211e}
+.visual img.product-image{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:active .visual img.product-image{transform:scale(1.025)}
+.btn,.pill,.iconbtn{border:1px solid #39443e;background:#141a17;color:#f5f7f4;border-radius:9px;font-weight:800}
+.btn{padding:12px 17px}
+.btn.primary{background:var(--accent);color:#10140b;border-color:var(--accent);box-shadow:0 5px 22px #c8ff001c}
+.btn.primary:active{transform:translateY(1px)}
+.chips{gap:8px;padding-bottom:14px}
+.chip{background:#111614;border:1px solid #303a34;border-radius:8px;color:#b9c3bc;padding:10px 13px;font-size:11px;font-weight:750}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#11150b}
+.field{background:#0d1210;border:1px solid #303a34;border-radius:9px;color:#f5f7f4;padding:13px}
+.empty{background:#101513;border:1px dashed #46534b;border-radius:14px;color:#a2ada5}
+.empty b{color:#f5f7f4}
+.home-mast{position:relative;grid-template-columns:1.02fr .98fr;min-height:500px;background:#111714;border:1px solid #303a34;border-radius:19px;overflow:hidden}
+.mast-copy{padding:52px 44px}
+.mast-copy .eyebrow{color:var(--accent)}
+.mast-copy h1{font-size:clamp(65px,8.5vw,112px);letter-spacing:-8px;line-height:.82;margin:24px 0}
+.mast-copy h1 em{color:var(--accent)}
+.mast-copy p{font-size:14px;line-height:1.7;color:#c0c9c2;max-width:360px}
+.mast-photo{min-height:500px;background:#1a211d}
+.mast-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#11171420,transparent 50%),linear-gradient(0deg,#0005,transparent 40%);pointer-events:none}
+.mast-photo img{filter:brightness(.82) contrast(1.05) saturate(.82);object-position:center 30%}
+.photo-stamp{z-index:1;background:var(--accent);color:#11150b;border-radius:5px;font-size:10px;letter-spacing:1.3px;padding:13px 16px}
+.mast-index{color:#a1ada5;letter-spacing:2px}
+.home-metrics{border-top:1px solid #29312d;border-bottom:1px solid #29312d;margin-top:18px;padding:21px 0}
+.home-metrics div{border-color:#29312d}
+.home-metrics strong{font-size:30px;color:#f5f7f4}
+.home-metrics span{font-size:8px;letter-spacing:1.4px;color:#9aa59e}
+.home-section-title{margin:47px 0 19px}
+.home-section-title h2{font-size:clamp(30px,4vw,45px);letter-spacing:-2px}
+.home-section-title h2 span{color:var(--accent)}
+.side-note{color:#a1ada5;letter-spacing:1.3px}
+.editorial-categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.editorial-categories .quick-card{border:1px solid #29312d;border-radius:14px;background:#111614;overflow:hidden;transition:border-color .2s,transform .2s}
+.editorial-categories .quick-card:hover{border-color:#718b00;transform:translateY(-3px)}
+.editorial-categories .quick-card .visual{height:235px;background:#1a211d}
+.editorial-categories .quick-card .visual img{filter:brightness(.78) saturate(.9)}
+.editorial-categories .quick-card .cardbody{padding:15px 16px 18px;border:0}
+.editorial-categories .quick-card .cardbody h3{font-size:16px}
+.editorial-categories .quick-card .cardbody p{font-size:10px}
+.category-arrow{color:var(--accent);right:15px;top:17px}
+#homeTrending{gap:14px}
+#homeTrending>.card{flex:0 0 255px;border:1px solid #29312d;border-radius:14px;background:#111414}
+#homeTrending .visual{height:180px}
+#homeTrending .cardbody{padding:13px 14px}
+.text-link{color:var(--accent);font-weight:850}
+.home-news-strip{border:1px solid #c8ff00;background:var(--accent);color:#11150b;border-radius:13px;margin:35px 0 10px;padding:24px 27px}
+.home-news-strip span{color:#394800}
+.home-news-strip strong,.home-news-strip b{color:#11150b}
+.grid{gap:15px}
+.brand-mark{background:#1b211e;color:#f5f7f4}
+.brand-card{border:1px solid #29312d}
+.inspiration-board{columns:3;column-gap:15px}
+.pin-card{margin-bottom:16px}
+.pin-image{border-radius:12px;background:#171d19}
+.pin-image img{border-radius:12px}
+.pin-save{background:#0b100de8;border:1px solid #65745f;border-radius:8px;color:#f5f7f4}
+.pin-style{background:var(--accent);color:#11150b;border-radius:5px;font-weight:900}
+.pin-caption b{font-size:12px}
+.pin-caption small{font-size:10px;color:#9aa59e}
+.bottom{position:fixed;top:105px;bottom:auto;left:18px;right:auto;width:76px;padding:0;background:transparent;border:0;pointer-events:none}
+.nav{width:76px;display:flex;flex-direction:column;gap:7px;padding:9px;background:#111614;border:1px solid #29332d;border-radius:15px;box-shadow:0 15px 35px #0006;pointer-events:auto}
+.nav button{width:56px;min-width:0;min-height:57px;margin:auto;border-radius:10px;color:#8f9b93;font-size:9px;gap:4px;padding:7px 3px}
+.nav button span{font-size:20px}
+.nav button.active{background:#26301d;color:var(--accent)}
+.modal{background:#000d;backdrop-filter:blur(7px)}
+.sheet{background:#111614;border:1px solid #344038;border-radius:18px 18px 0 0;color:#f5f7f4}
+.x{color:#f5f7f4}
+.rowitem{background:#1a211d;border-radius:10px}
+.thumb{background:#29332d;border-radius:8px}
+.day{background:#111614;border:1px solid #29312d;color:#a1ada5}
+.day.today{border-color:var(--accent);color:var(--accent)}
+@media(max-width:850px){
+ .app{padding:0 14px 112px}
+ .top{height:68px}
+ .page{padding-top:22px}
+ .home-mast{grid-template-columns:1fr;min-height:0;border-radius:15px}
+ .mast-copy{padding:35px 22px 30px}
+ .mast-copy h1{font-size:clamp(62px,15vw,84px);letter-spacing:-6px}
+ .mast-photo{height:290px;min-height:290px}
+ .mast-index{left:22px;bottom:12px}
+ .home-metrics{padding:17px 0}
+ .home-metrics div{padding-left:10px}
+ .home-metrics strong{font-size:24px}
+ .home-metrics span{font-size:7px;letter-spacing:.5px}
+ .home-section-title{margin:37px 0 15px}
+ .editorial-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .editorial-categories .quick-card .visual{height:175px}
+ .editorial-categories .quick-card .cardbody{padding:12px}
+ .editorial-categories .quick-card .cardbody h3{font-size:15px}
+ .grid{gap:11px}
+ .inspiration-board{columns:2;column-gap:10px}
+ .pin-card{margin-bottom:12px}
+ .bottom{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;width:auto;padding:0;background:transparent}
+ .nav{width:100%;flex-direction:row;justify-content:space-around;gap:2px;padding:7px 5px;border-radius:14px;background:rgba(17,22,20,.96);backdrop-filter:blur(18px)}
+ .nav button{width:auto;min-width:0;min-height:48px;flex:1;font-size:9px;padding:5px 2px}
+ .nav button span{font-size:18px}
+ .home-news-strip{padding:19px 16px;gap:8px;flex-wrap:wrap}
+ .home-news-strip span{width:100%}
+ .home-news-strip b{margin-left:auto}
+}
+@media(max-width:430px){
+ .hero h1{font-size:43px;letter-spacing:-2.8px}
+ .editorial-categories .quick-card .visual{height:150px}
+ .editorial-categories .quick-card .cardbody h3{font-size:14px}
+ .home-section-title h2{font-size:30px}
+ .home-news-strip strong{font-size:18px}
+ .nav button{font-size:8px}
+}
+@media(min-width:851px){
+ .app{padding-bottom:50px}
+ .bottom{top:105px;bottom:auto;left:18px;right:auto}
+ .nav{width:76px}
+ .nav button{flex-direction:column}
+}
+
 </style></head>
 <body><div class="app">
 <header class="top"><div class="logo">STYLE<span>LAB</span></div><button class="iconbtn" onclick="openModal('profileModal')">◉</button></header>
