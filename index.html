@@ -393,6 +393,23 @@ const inspirationLooks=[
  {id:'look-tech2',name:'Dark Utility',style:'Techwear',img:'https://i.pinimg.com/originals/9b/e9/d6/9be9d64423525b679748a9b75bdcb01a.jpg',desc:'Dark tones, utility details and sharp silhouettes.'}
 ];
 
+
+ {id:'look-red-bomber',name:'Red Bomber Street Fit',style:'Streetwear',img:'https://rootrotation.com/cdn/shop/articles/phong-cach-an-mac-nam-3.jpg?v=1744099302',desc:'Red bomber, graphic tee and relaxed cargo trousers.'},
+ {id:'look-denim-set',name:'Double Denim',style:'Streetwear',img:'https://cdn.baguer.co/uploads/img_portada_outfit_ebXEoHicaOz6UTA1DWCPDlaPVvkEkx1731099652.webp',desc:'Coordinated denim layers with clean white sneakers.'},
+ {id:'look-bershka-brown',name:'Brown Jacket & Baggy Denim',style:'Streetwear',img:'https://static.bershka.net/assets/public/eb22/d52c/3265400b82ee/ef82cd69cb9f/style_chico_streetwear/style_chico_streetwear.jpg?1105=&impolicy=bershka-itxhigh&t=20240603015707&ts=1749452039528&w=750',desc:'Boxy brown jacket, loose jeans and dark shades.'},
+ {id:'look-red-crossbody',name:'Black & Red Accent',style:'Streetwear',img:'https://i.pinimg.com/736x/bd/d7/a8/bdd7a80db976afc1ab9777815c45889a.jpg',desc:'Black layers with a bold red bag and track pants.'},
+ {id:'look-longcoat',name:'Layered Long Coat',style:'Vintage',img:'https://image-cdn.hypb.st/https%3A%2F%2Fkr.hypebeast.com%2Ffiles%2F2019%2F11%2Frowdee-ro-digga-vismajor-company-album-artwork-designer-interview-2019-2.jpg?cbr=1&fit=max&q=90&w=1260',desc:'Long coat, hoodie and patterned relaxed trousers.'},
+ {id:'look-utility-black',name:'Black Utility Layers',style:'Techwear',img:'https://image.msscdn.net/thumbnails/snap/images/2025/03/25/238ad617508b45b79f7b6008971519a7.jpg',desc:'Glossy technical jacket, cargo pants and beanie.'},
+ {id:'look-eagle-hoodie',name:'Graphic Hoodie & Baggy Jeans',style:'Skater',img:'https://i.pinimg.com/originals/5d/44/e5/5d44e562195699e80aa6e95ef5e5e224.jpg',desc:'Statement hoodie, loose denim and skate sneakers.'},
+ {id:'look-camo-hoodie',name:'Camo Hoodie Fit',style:'Skater',img:'https://cdn.lookastic.com/looks/grey-hoodie-black-jeans-orange-high-top-sneakers-original-71490.jpg',desc:'Camo hoodie with dark denim and standout sneakers.'},
+ {id:'look-beige-jacket',name:'Beige Jacket Minimal',style:'Minimal',img:'https://i.pinimg.com/736x/c2/2d/c5/c22dc511007d42effbbd9f4ac8e354ee.jpg',desc:'Light overshirt, black base and wide trousers.'},
+ {id:'look-paris-green',name:'Parisian Green Layers',style:'Old Money',img:'https://media.octobre-editions.com/image/upload/c_crop%2Cfl_progressive%3Asemi%2Ch_0.75%2Cq_auto%3Abest%2Cw_0.63%2Cx_0.23%2Cy_0.17/c_scale%2Cw_767/txkgfpv0jkdh1znvcgfc.jpg',desc:'Muted green overshirt with cream trousers.'},
+ {id:'look-black-car',name:'Black Smart Casual',style:'Minimal',img:'https://assets.myntassets.com/w_200%2Cq_50%2C%2Cdpr_3%2Cfl_progressive%2Cf_webp/assets/images/2026/APRIL/25/O5hAMM1H_4ea51a768d544b2b8355aa06d2989718.jpg',desc:'Dark overshirt and tailored trousers.'},
+ {id:'look-cream-trousers',name:'Cream Knit & Wide Trousers',style:'Old Money',img:'https://static.wixstatic.com/media/ebab43_874aabed47db42a395c512a781f419f2~mv2.png/v1/fill/w_980%2Ch_1225%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/ebab43_874aabed47db42a395c512a781f419f2~mv2.png',desc:'Soft knitwear and relaxed tailored trousers.'},
+ {id:'look-brown-polo',name:'Brown Polo & Light Trousers',style:'Old Money',img:'https://static.ticimax.cloud/cdn-cgi/image/width%3D540%2Cquality%3D85/42152/uploads/urunresimleri/buyuk/kahve-comfort-slim-fermuarli-erkek-tri-a-5e9e.jpg',desc:'A refined polo combination in warm neutral tones.'},
+ {id:'look-winter-brown',name:'Brown Winter Layers',style:'Casual',img:'https://i.pinimg.com/originals/aa/a6/d0/aaa6d0a4f92afecba823e4353c5508e1.jpg',desc:'Brown knit, white trousers and a leather shoulder bag.'},
+ {id:'look-cream-sweater',name:'Cream Sweater City Look',style:'Minimal',img:'https://cdn.shopify.com/s/files/1/0186/1574/files/Sperry8.jpg?v=1714430021',desc:'Cream knitwear and white trousers with a relaxed finish.'}
+
 const inspirationPieces=[
  {id:'piece-shoe-01',name:'Retro Runner Sneakers',style:'Sporty',kind:'Shoes',img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=85',desc:'Bold retro runner silhouette · sneaker inspiration'},
  {id:'piece-shoe-02',name:'Classic White Sneakers',style:'Minimal',kind:'Shoes',img:'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=900&q=85',desc:'Clean everyday sneaker · minimal styling'},
@@ -423,6 +440,8 @@ const inspirationPieces=[
 
 let inspirationFilter='All';
 let inspirationKind='All';
+function shuffleInspiration(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+// Shuffle once per page opening; changing filters keeps this visit's order.
 function inspirationCard(x,index){
  const saved=inspirationSaved.includes(x.id),height=[245,310,205,285,225,330,260,300,215,275][index%10];
  return '<article class="pin-card"><button class="pin-image" onclick="toggleInspiration(\''+x.id+'\')" aria-label="'+(saved?'Remove saved inspiration':'Save inspiration')+'"><img src="'+x.img+'" alt="'+x.name+'" loading="lazy" style="height:'+height+'px" onerror="this.parentElement.parentElement.style.display=\'none\'"><span class="pin-save '+(saved?'saved':'')+'">'+(saved?'♥':'＋ Save')+'</span><span class="pin-style">'+(x.kind==='Outfits'?x.style:x.kind+' · '+x.style)+'</span></button><div class="pin-caption"><b>'+x.name+'</b><small>'+x.desc+'</small></div></article>';
@@ -431,8 +450,11 @@ function renderInspiration(){
  const grid=document.getElementById('inspirationGrid');if(!grid)return;
  document.querySelectorAll('#inspirationFilters [data-stylefilter]').forEach(b=>b.classList.toggle('active',b.dataset.stylefilter===inspirationFilter));
  document.querySelectorAll('#inspirationKindFilters [data-kindfilter]').forEach(b=>b.classList.toggle('active',b.dataset.kindfilter===inspirationKind));
- const allLooks=[...inspirationLooks.map(x=>({...x,kind:'Outfits'})),...inspirationPieces];
- const list=allLooks.filter(x=>(inspirationKind==='All'||x.kind===inspirationKind)&&(inspirationFilter==='All'||x.style===inspirationFilter));
+ const allRaw=[...inspirationLooks.map(x=>({...x,kind:'Outfits'})),...inspirationPieces];
+ const seenImages=new Set();
+ const allLooks=allRaw.filter(x=>{if(seenImages.has(x.img))return false;seenImages.add(x.img);return true;});
+ if(!window._stylelabInspirationOrder)window._stylelabInspirationOrder=shuffleInspiration(allLooks);
+ const list=window._stylelabInspirationOrder.filter(x=>(inspirationKind==='All'||inspirationKind===x.kind)&&(inspirationFilter==='All'||x.style===inspirationFilter));
  grid.innerHTML=list.map(inspirationCard).join('');
  const saved=document.getElementById('savedInspiration');if(saved)saved.innerHTML=inspirationSaved.length?allLooks.filter(x=>inspirationSaved.includes(x.id)).map(inspirationCard).join(''):'<div class="empty">Your saved inspiration will appear here.</div>';
 }
