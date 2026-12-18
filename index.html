@@ -283,6 +283,57 @@ html[data-theme="dark"] .score{color:#9aafff}
 html[data-theme="dark"] .brand-card{border-color:var(--line)}
 html[data-theme="dark"] .brand-mark{background:#202d42}
 html[data-theme="dark"] .home-news-strip{cursor:pointer}
+
+/* STYLELAB 2.0 — dark editorial system */
+:root{color-scheme:dark;--bg:#090909;--surface:#141414;--surface-soft:#1d1d1f;--line:#303033;--ink:#f4f4f2;--muted:#a1a1a1;--accent:#d9d9d6;--accent-dark:#fff;--shadow:0 18px 50px rgba(0,0,0,.28)}
+html,body{background:#090909;color:#f4f4f2}
+.top{background:rgba(9,9,9,.88);border-color:#292929}
+.logo span{color:#cfcfcb}
+.btn.primary,.chip.active,.nav button.active{background:#e8e8e5;border-color:#e8e8e5;color:#111}
+.nav{background:rgba(18,18,18,.94);border-color:#333;box-shadow:0 16px 48px #0009}
+.nav button{color:#aaa}
+.card,.panel,.stat,.feature,.editorial-categories .quick-card{background:#141414;border-color:#292929;box-shadow:0 16px 42px #0005}
+.cardbody p,.muted,.hero p,.notice{color:#a1a1a1}
+.visual,.quick-card .visual,.brand-mark{background:#202020}
+.feature{background:linear-gradient(135deg,#1d1d1d,#111 75%)}
+.home-mast{background:#151515;border-color:#292929}
+.mast-copy h1{color:#f5f5f2}
+.mast-copy h1 em{color:#d7d7d2}
+.mast-copy .eyebrow,.eyebrow,.score{color:#d0d0ca}
+.mast-copy p{color:#aaa}
+.mast-photo{background:#202020}
+.photo-stamp{background:#e7e7e3;color:#111}
+.home-metrics{border-color:#292929}
+.home-metrics div{border-color:#292929}
+.home-metrics strong{color:#f4f4f2}
+.home-news-strip{background:#e7e7e3;color:#111}
+.home-news-strip strong,.home-news-strip b{color:#111}
+.home-news-strip span{color:#555}
+.field{background:#1b1b1b;border-color:#333;color:#f4f4f2}
+.field::placeholder{color:#777}
+.chip{background:#171717;border-color:#333;color:#bbb}
+.empty{background:#141414;border-color:#444;color:#aaa}
+.empty b{color:#f4f4f2}
+.sheet{background:#141414;border-color:#333;color:#f4f4f2}
+.x,.rowitem,.thumb{background:#242424;color:#f4f4f2}
+.day{background:#141414;border-color:#333}
+.day.today{background:#292929;border-color:#ddd;color:#fff}
+.pin-image{background:#222}
+.pin-save{background:#f1f1ed;color:#111}
+.pin-save.saved{background:#bcbcb5;color:#111}
+.pin-style{background:#111;color:#fff}
+.brand-mark{color:#f4f4f2}
+.text-link{color:#eee}
+.inspiration-tools{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(130px,.8fr) auto;gap:10px;margin:12px 0 18px}
+.inspiration-tools .field{width:100%;min-width:0}
+.inspiration-tools .btn{white-space:nowrap}
+.pin-card{transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.pin-card:active{transform:scale(.985)}
+.card{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px);border-color:#555;box-shadow:0 22px 55px #0008}}
+@media(max-width:600px){.inspiration-tools{grid-template-columns:1fr 1fr}.inspiration-tools input{grid-column:1/-1}.inspiration-tools .btn{grid-column:1/-1}.home-mast{background:#111}.mast-copy h1 em{color:#ddd}}
+@media(prefers-reduced-motion:reduce){.card,.pin-card{transition:none!important}}
+
 </style></head>
 <body><div class="app">
 <header class="top"><div class="logo">STYLE<span>LAB</span></div><button class="iconbtn" onclick="openModal('profileModal')">◉</button></header>
@@ -306,11 +357,11 @@ html[data-theme="dark"] .home-news-strip{cursor:pointer}
 <section id="wardrobe" class="page"><div class="hero"><div class="eyebrow">YOUR PERSONAL COLLECTION</div><h1>My Wardrobe<span style="color:var(--accent)">.</span></h1><p>Add your own pieces and organize them in one place. Your entries are stored in this browser on this device.</p><button class="btn primary" onclick="openModal('addModal')">＋ Add clothing</button></div><div class="chips" id="wardrobeFilters"><button class="chip active" data-filter="All">All</button><button class="chip" data-filter="Shoes">Shoes</button><button class="chip" data-filter="Tops">Tops</button><button class="chip" data-filter="Bottoms">Bottoms</button><button class="chip" data-filter="Jackets">Jackets</button><button class="chip" data-filter="Accessories">Accessories</button></div><div id="wardrobeGrid" class="grid"></div></section>
 <section id="outfits" class="page"><div class="hero"><div class="eyebrow">MAKE IT YOURS</div><h1>Outfit Studio<span style="color:var(--accent)">.</span></h1><p>Combine pieces from your wardrobe and save your looks.</p></div><div class="panel"><h3>Create a new outfit</h3><div class="formrow"><input id="outfitName" class="field" placeholder="Outfit name (e.g. All black)"></div><div id="outfitChoices" class="list"></div><div class="formrow"><button class="btn primary" onclick="saveOutfit()">Save outfit</button></div></div><div class="sectionhead"><h2>Saved outfits</h2></div><div id="outfitList" class="list"></div></section>
 <section id="studio" class="page"><div class="hero"><div class="eyebrow">EXPERIMENT WITH FORM</div><h1>3D Studio<span style="color:var(--accent)">.</span></h1><p>A first interactive preview space for your fashion pieces.</p></div><div class="two"><div class="panel spin"><div class="visual" style="height:300px;border-radius:14px"><span class="symbol" id="studioSymbol">◈</span></div><p class="notice">Animated visual placeholder – not yet a real reconstructed 3D garment.</p></div><div class="panel"><h3>3D Studio roadmap</h3><p class="muted">The first stage is a rotating visual preview. Later we can add actual 3D garment models, transparent backgrounds and locally processed images.</p><ul class="notice"><li>3D model viewer</li><li>Rotate and zoom</li><li>Transparent product background</li><li>Local photo processing</li></ul></div></div></section>
-<section id="inspiration" class="page"><div class="hero"><div class="eyebrow">FIND YOUR NEXT LOOK</div><h1>Style Inspiration<span style="color:var(--accent)">.</span></h1><p>Eine kuratierte Streetstyle-Galerie mit echten Outfit-Inspirationen: lockere Ganzkörperposen, Spiegelselfies, City-Schnappschüsse, Baggy Denim und entspannte Layering-Looks.</p></div><div class="inspiration-tabs" role="group" aria-label="Outfit-Sammlung"><button type="button" class="chip active" id="showAllInspiration" onclick="setInspirationView('all')">Alle Outfits <span id="allOutfitCount"></span></button><button type="button" class="chip" id="showSavedInspiration" onclick="setInspirationView('saved')">♥ Gespeicherte <span id="savedOutfitCount"></span></button></div><div class="sectionhead"><h2 id="inspirationHeading">Outfit-Inspiration</h2><span class="notice" id="inspirationSubheading">Komplette Looks · zufällige Reihenfolge</span></div><div class="inspiration-board" id="inspirationGrid"></div><div class="panel" style="margin-top:22px"><h3>Noch mehr Outfit-Ideen</h3><p class="notice">Für eine sehr große Auswahl mit über 1.000 kompletten Outfit-Ideen kannst du hier weitere Streetstyle-Looks entdecken.</p><div class="formrow"><a class="btn primary" href="https://www.pinterest.com/search/pins/?q=mens%20streetwear%20outfit%20baggy%20jeans" target="_blank" rel="noopener noreferrer">Pinterest · 1.000+ Outfit-Ideen ↗</a><a class="btn" href="https://www.pexels.com/search/streetwear%20outfit/" target="_blank" rel="noopener noreferrer">Pexels · Streetstyle-Fotos ↗</a></div></div></section>
+<section id="inspiration" class="page"><div class="hero"><div class="eyebrow">FIND YOUR NEXT LOOK</div><h1>Style Inspiration<span style="color:var(--accent)">.</span></h1><p>Eine kuratierte Streetstyle-Galerie mit echten Outfit-Inspirationen: lockere Ganzkörperposen, Spiegelselfies, City-Schnappschüsse, Baggy Denim und entspannte Layering-Looks.</p></div><div class="inspiration-tabs" role="group" aria-label="Outfit-Sammlung"><button type="button" class="chip active" id="showAllInspiration" onclick="setInspirationView('all')">Alle Outfits <span id="allOutfitCount"></span></button><button type="button" class="chip" id="showSavedInspiration" onclick="setInspirationView('saved')">♥ Gespeicherte <span id="savedOutfitCount"></span></button></div><div class="inspiration-tools" id="inspirationTools"><input id="inspirationSearch" class="field" type="search" placeholder="Outfits oder Styles suchen …" aria-label="Outfits suchen"><select id="inspirationStyle" class="field" aria-label="Nach Style filtern"><option value="All">Alle Styles</option></select><button class="btn" type="button" id="shuffleInspiration">↻ Neu mischen</button></div><div class="sectionhead"><h2 id="inspirationHeading">Outfit-Inspiration</h2><span class="notice" id="inspirationSubheading">Komplette Looks · zufällige Reihenfolge</span></div><div class="inspiration-board" id="inspirationGrid"></div><div class="panel" style="margin-top:22px"><h3>Noch mehr Outfit-Ideen</h3><p class="notice">Für eine sehr große Auswahl mit über 1.000 kompletten Outfit-Ideen kannst du hier weitere Streetstyle-Looks entdecken.</p><div class="formrow"><a class="btn primary" href="https://www.pinterest.com/search/pins/?q=mens%20streetwear%20outfit%20baggy%20jeans" target="_blank" rel="noopener noreferrer">Pinterest · 1.000+ Outfit-Ideen ↗</a><a class="btn" href="https://www.pexels.com/search/streetwear%20outfit/" target="_blank" rel="noopener noreferrer">Pexels · Streetstyle-Fotos ↗</a></div></div></section>
 <section id="myfits" class="page"><div class="hero"><div class="eyebrow">YOUR PERSONAL LOOKBOOK</div><h1>My Fits<span style="color:var(--accent)">.</span></h1><p>Save photos of your own outfits in a private gallery on this device.</p></div><div class="panel"><h3>Add a fit</h3><div class="formrow"><input id="fitName" class="field" placeholder="Outfit name (e.g. Everyday black)"></div><div class="formrow"><input id="fitPhoto" class="field" type="file" accept="image/*"></div><button class="btn primary" onclick="addFit()">＋ Save my fit</button><p class="notice">Photos stay in this browser on this device. Choose reasonably small images.</p></div><div class="sectionhead"><h2>My lookbook</h2></div><div id="myFitsGrid" class="grid"></div></section>
 <section id="brands" class="page"><div class="hero"><div class="eyebrow">DISCOVER THE LABELS</div><h1>Brand Explorer<span style="color:var(--accent)">.</span></h1><p>Explore established labels and streetwear brands. Open their official websites to learn more.</p></div><div class="formrow"><input id="brandSearch" class="field" placeholder="Search brands..." oninput="renderBrandExplorer()"></div><div id="brandExplorerGrid" class="grid"></div></section>
 <section id="favorites" class="page"><div class="hero"><div class="eyebrow">YOUR COLLECTION</div><h1>Favorites<span style="color:var(--accent)">.</span></h1><p>Products and inspiration you want to keep.</p></div><div id="favoritesGrid" class="grid"></div></section>
-<section id="profile" class="page"><div class="hero"><div class="eyebrow">PERSONALIZE YOUR EXPERIENCE</div><h1>My Style<span style="color:var(--accent)">.</span></h1><p>Set your fashion preferences.</p></div><div class="panel"><h3>Favorite style directions</h3><div class="chips" id="styleChips"><button class="chip" data-style="Streetwear">Streetwear</button><button class="chip" data-style="Minimal">Minimal</button><button class="chip" data-style="Luxury">Luxury</button><button class="chip" data-style="Techwear">Techwear</button><button class="chip" data-style="Vintage">Vintage</button><button class="chip" data-style="Casual">Casual</button></div><h3 style="margin-top:22px">Favorite brands</h3><div class="formrow"><input id="brandInput" class="field" placeholder="Add a brand"><button class="btn" onclick="addBrand()">Add</button></div><div id="brandList" class="chips"></div></div><div class="panel" style="margin-top:14px"><h3>Appearance</h3><p class="notice">Wähle, wie STYLELAB aussehen soll. Deine Auswahl wird auf diesem Gerät gespeichert.</p><button class="btn primary" id="themeToggle" onclick="toggleTheme()">🌙 Nachtmodus aktivieren</button><p class="notice" id="themeStatus" style="margin-bottom:0">Aktuell: Tagmodus</p></div><div class="panel" style="margin-top:14px"><h3>Data & privacy</h3><p class="notice">Wardrobe items, outfits and preferences are stored locally in this browser using local storage. They are not uploaded to this GitHub repository. Clearing browser data can remove them, so an export/backup feature is planned.</p><button class="btn small" onclick="exportData()">Export my data</button></div></section>
+<section id="profile" class="page"><div class="hero"><div class="eyebrow">PERSONALIZE YOUR EXPERIENCE</div><h1>My Style<span style="color:var(--accent)">.</span></h1><p>Set your fashion preferences.</p></div><div class="panel"><h3>Favorite style directions</h3><div class="chips" id="styleChips"><button class="chip" data-style="Streetwear">Streetwear</button><button class="chip" data-style="Minimal">Minimal</button><button class="chip" data-style="Luxury">Luxury</button><button class="chip" data-style="Techwear">Techwear</button><button class="chip" data-style="Vintage">Vintage</button><button class="chip" data-style="Casual">Casual</button></div><h3 style="margin-top:22px">Favorite brands</h3><div class="formrow"><input id="brandInput" class="field" placeholder="Add a brand"><button class="btn" onclick="addBrand()">Add</button></div><div id="brandList" class="chips"></div></div><div class="panel" style="margin-top:14px"><h3>Appearance</h3><p class="notice">Wähle, wie STYLELAB aussehen soll. Deine Auswahl wird auf diesem Gerät gespeichert.</p><button class="btn primary" id="themeToggle" onclick="toggleTheme()">🌙 Nachtmodus aktivieren</button><p class="notice" id="themeStatus" style="margin-bottom:0">Aktuell: Tagmodus</p></div><div class="panel" style="margin-top:14px"><h3>Data & privacy</h3><p class="notice">Wardrobe items, outfits and preferences are stored locally in this browser using local storage. They are not uploaded to this GitHub repository. Clearing browser data can remove them, so an export/backup feature is planned.</p><div class="formrow"><button class="btn small" onclick="exportData()">Backup exportieren</button><button class="btn small" onclick="document.getElementById('importBackup').click()">Backup importieren</button><input id="importBackup" type="file" accept="application/json,.json" class="hide" onchange="importData(this)"></div><p class="notice" id="backupStatus">Du kannst deine gespeicherten Outfits, Kleidungsstücke und Einstellungen sichern und auf diesem Gerät wiederherstellen.</p></div></section>
 </main></div>
 <nav class="bottom"><div class="nav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="discover"><span>◉</span>News</button><button data-page="wardrobe"><span>▧</span>Wardrobe</button><button data-page="outfits"><span>◈</span>Outfits</button><button data-page="profile"><span>○</span>Profile</button></div></nav>
 <div class="modal" id="addModal"><div class="sheet"><button class="x" onclick="closeModal('addModal')">×</button><h2>Add clothing</h2><p class="notice">Add a piece to your personal wardrobe.</p><div class="formrow"><input id="itemName" class="field" placeholder="Name (e.g. Black hoodie)"></div><div class="formrow"><input id="itemBrand" class="field" placeholder="Brand (optional)"></div><div class="formrow"><select id="itemCategory" class="field"><option>Shoes</option><option>Tops</option><option>Bottoms</option><option>Jackets</option><option>Accessories</option></select></div><div class="formrow"><input id="itemColor" class="field" placeholder="Color (optional)"></div><div class="formrow"><input id="itemPhoto" type="file" accept="image/*" class="field"></div><button class="btn primary" onclick="addItem()">Save item</button></div></div>
@@ -337,7 +388,7 @@ const productDetails={
  d7:{description:'Fashion-Editorial. Der Artikel behandelt eine Kollektion und ist als News-/Inspirationseintrag gedacht.',release:'Artikel/News – kein Produkt-Release',price:'Kein Produktpreis angegeben',official:'https://www.vogue.es/'}
 };
 let wardrobe=JSON.parse(localStorage.getItem('sl_wardrobe')||'[]'),outfits=JSON.parse(localStorage.getItem('sl_outfits')||'[]'),favorites=JSON.parse(localStorage.getItem('sl_favs')||'[]'),plans=JSON.parse(localStorage.getItem('sl_plans')||'[]'),inspirationSaved=JSON.parse(localStorage.getItem('sl_inspiration')||'[]'),myFits=JSON.parse(localStorage.getItem('sl_myfits')||'[]'),styles=JSON.parse(localStorage.getItem('sl_styles')||'[]'),brands=JSON.parse(localStorage.getItem('sl_brands')||'[]'),wf='All',df='All',month=new Date();
-let currentTheme=localStorage.getItem('sl_theme')||'light';
+let currentTheme=localStorage.getItem('sl_theme')||'dark';
 function applyTheme(){document.documentElement.dataset.theme=currentTheme;const b=document.getElementById('themeToggle');const s=document.getElementById('themeStatus');const meta=document.getElementById('themeColorMeta');if(meta)meta.content=currentTheme==='dark'?'#0c111b':'#f4f6fb';if(b)b.textContent=currentTheme==='dark'?'☀️ Tagmodus aktivieren':'🌙 Nachtmodus aktivieren';if(s)s.textContent=currentTheme==='dark'?'Aktuell: Nachtmodus':'Aktuell: Tagmodus'}
 function toggleTheme(){currentTheme=currentTheme==='dark'?'light':'dark';localStorage.setItem('sl_theme',currentTheme);applyTheme()}
 function persist(){localStorage.setItem('sl_wardrobe',JSON.stringify(wardrobe));localStorage.setItem('sl_outfits',JSON.stringify(outfits));localStorage.setItem('sl_favs',JSON.stringify(favorites));localStorage.setItem('sl_plans',JSON.stringify(plans));localStorage.setItem('sl_inspiration',JSON.stringify(inspirationSaved));localStorage.setItem('sl_myfits',JSON.stringify(myFits));localStorage.setItem('sl_styles',JSON.stringify(styles));localStorage.setItem('sl_brands',JSON.stringify(brands));render()}
@@ -521,4 +572,88 @@ applyTheme();
 render();
 renderFashionNews();
 loadFashionNews();
+
+/* STYLELAB 2.0 enhancements */
+function getUniqueLooks(){
+ const seen=new Set();
+ return inspirationLooks.filter(x=>{if(!x.img||seen.has(x.img))return false;seen.add(x.img);return true;});
+}
+function fillInspirationStyleOptions(){
+ const select=document.getElementById('inspirationStyle');if(!select)return;
+ const current=select.value||'All';
+ const stylesList=[...new Set(getUniqueLooks().map(x=>x.style).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ select.innerHTML='<option value="All">Alle Styles</option>'+stylesList.map(v=>'<option value="'+escapeNews(v)+'">'+escapeNews(v)+'</option>').join('');
+ select.value=stylesList.includes(current)?current:'All';
+}
+renderInspiration=function(){
+ const grid=document.getElementById('inspirationGrid');if(!grid)return;
+ const allLooks=getUniqueLooks();
+ if(!window._stylelabInspirationOrder)window._stylelabInspirationOrder=shuffleInspiration(allLooks);
+ const query=(document.getElementById('inspirationSearch')?.value||'').trim().toLowerCase();
+ const style=document.getElementById('inspirationStyle')?.value||'All';
+ let list=inspirationView==='saved'?window._stylelabInspirationOrder.filter(x=>inspirationSaved.includes(x.id)):window._stylelabInspirationOrder;
+ list=list.filter(x=>(style==='All'||x.style===style)&&(!query||[x.name,x.style,x.desc].join(' ').toLowerCase().includes(query)));
+ grid.innerHTML=list.length?list.map(inspirationCard).join(''):'<div class="empty"><b>Keine passenden Outfits gefunden.</b>Ändere den Suchbegriff oder wähle einen anderen Style.</div>';
+ const allBtn=document.getElementById('showAllInspiration'),savedBtn=document.getElementById('showSavedInspiration');
+ if(allBtn)allBtn.classList.toggle('active',inspirationView==='all');
+ if(savedBtn)savedBtn.classList.toggle('active',inspirationView==='saved');
+ const allCount=document.getElementById('allOutfitCount'),savedCount=document.getElementById('savedOutfitCount');
+ if(allCount)allCount.textContent='('+allLooks.length+')';
+ if(savedCount)savedCount.textContent='('+inspirationSaved.length+')';
+ const heading=document.getElementById('inspirationHeading'),sub=document.getElementById('inspirationSubheading');
+ if(heading)heading.textContent=inspirationView==='saved'?'Deine gespeicherten Outfits':'Outfit-Inspiration';
+ if(sub)sub.textContent=inspirationView==='saved'?'Deine persönliche Sammlung':'Komplette Looks · '+list.length+' angezeigt';
+};
+const __stylelabGo=go;
+go=function(id){
+ if(id==='inspiration'){
+  window._stylelabInspirationOrder=shuffleInspiration(getUniqueLooks());
+  const search=document.getElementById('inspirationSearch');if(search)search.value='';
+  const select=document.getElementById('inspirationStyle');if(select)select.value='All';
+  inspirationView='all';
+ }
+ __stylelabGo(id);
+ if(id==='inspiration')renderInspiration();
+};
+function exportData(){
+ const data={version:2,exportedAt:new Date().toISOString(),wardrobe,outfits,favorites,plans,inspirationSaved,myFits,styles,brands,currentTheme,fashionNews};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='stylelab-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const status=document.getElementById('backupStatus');if(status)status.textContent='Backup wurde erstellt. Bewahre die JSON-Datei sicher auf.';
+}
+function importData(input){
+ const file=input.files&&input.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   const keys=['wardrobe','outfits','favorites','plans','inspirationSaved','myFits','styles','brands'];
+   if(!data||typeof data!=='object'||!keys.some(k=>Array.isArray(data[k])))throw new Error('Ungültiges Backup');
+   if(!confirm('Das aktuelle STYLELAB-Profil durch die Daten aus diesem Backup ersetzen?')){input.value='';return;}
+   wardrobe=Array.isArray(data.wardrobe)?data.wardrobe:[];
+   outfits=Array.isArray(data.outfits)?data.outfits:[];
+   favorites=Array.isArray(data.favorites)?data.favorites:[];
+   plans=Array.isArray(data.plans)?data.plans:[];
+   inspirationSaved=Array.isArray(data.inspirationSaved)?data.inspirationSaved:[];
+   myFits=Array.isArray(data.myFits)?data.myFits:[];
+   styles=Array.isArray(data.styles)?data.styles:[];
+   brands=Array.isArray(data.brands)?data.brands:[];
+   if(data.currentTheme==='dark'||data.currentTheme==='light')currentTheme=data.currentTheme;
+   if(Array.isArray(data.fashionNews))fashionNews=data.fashionNews;
+   persist();applyTheme();renderFashionNews();
+   const status=document.getElementById('backupStatus');if(status)status.textContent='Backup erfolgreich importiert.';
+  }catch(error){alert('Backup konnte nicht gelesen werden. Bitte wähle eine gültige STYLELAB-JSON-Datei.');}
+  input.value='';
+ };
+ reader.readAsText(file);
+}
+document.getElementById('inspirationSearch')?.addEventListener('input',renderInspiration);
+document.getElementById('inspirationStyle')?.addEventListener('change',renderInspiration);
+document.getElementById('shuffleInspiration')?.addEventListener('click',()=>{
+ window._stylelabInspirationOrder=shuffleInspiration(getUniqueLooks());renderInspiration();
+});
+fillInspirationStyleOptions();
+renderInspiration();
+
 </script></body></html>
