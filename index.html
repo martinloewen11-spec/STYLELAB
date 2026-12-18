@@ -207,6 +207,60 @@ button,a,[onclick],[role="button"],input,select,textarea{pointer-events:auto;tou
 .mast-photo:after,.quick-card .visual:after,.pin-image:after{pointer-events:none!important}
 .modal{z-index:100}
 .modal .sheet,.modal button,.modal input,.modal select{pointer-events:auto}
+
+/* User-selectable dark appearance */
+html[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:#0c111b;--surface:#151d2b;--surface-soft:#1d293b;
+ --line:#2b384d;--ink:#edf2ff;--muted:#9ba9c0;
+ --accent:#7894ff;--accent-dark:#9aafff;
+ --shadow:0 12px 35px rgba(0,0,0,.2);
+ background:var(--bg)
+}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .top{background:rgba(12,17,27,.94);border-color:var(--line)}
+html[data-theme="dark"] .logo{color:var(--ink)}
+html[data-theme="dark"] .iconbtn,html[data-theme="dark"] .pill,html[data-theme="dark"] .btn{background:#1b2638;border-color:#35445d;color:var(--ink);box-shadow:none}
+html[data-theme="dark"] .btn.primary{background:var(--accent);border-color:var(--accent);color:#10182e}
+html[data-theme="dark"] .hero h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3{color:var(--ink)}
+html[data-theme="dark"] .hero p,html[data-theme="dark"] .muted,html[data-theme="dark"] .notice{color:var(--muted)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] .stat,html[data-theme="dark"] .feature{background:var(--surface);border-color:var(--line);box-shadow:var(--shadow);color:var(--ink)}
+html[data-theme="dark"] .cardbody p{color:var(--muted)}
+html[data-theme="dark"] .field{background:#101827;border-color:#35445d;color:var(--ink)}
+html[data-theme="dark"] .field::placeholder{color:#7888a3}
+html[data-theme="dark"] .chip{background:#172235;border-color:#35445d;color:#bdc9df}
+html[data-theme="dark"] .chip.active{background:var(--accent);border-color:var(--accent);color:#10182e}
+html[data-theme="dark"] .empty{background:#141e2d;border-color:#43516a;color:var(--muted)}
+html[data-theme="dark"] .empty b{color:var(--ink)}
+html[data-theme="dark"] .visual,html[data-theme="dark"] .quick-card .visual,html[data-theme="dark"] .brand-mark{background:#202d42;color:var(--ink)}
+html[data-theme="dark"] .editorial-categories .quick-card{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .home-mast{background:#172235;border-color:#2b3b56}
+html[data-theme="dark"] .mast-copy h1{color:var(--ink)}
+html[data-theme="dark"] .mast-copy p{color:#b5c2d8}
+html[data-theme="dark"] .mast-copy .eyebrow{color:#9aafff}
+html[data-theme="dark"] .mast-index{color:#a1aec4}
+html[data-theme="dark"] .home-metrics{border-color:var(--line)}
+html[data-theme="dark"] .home-metrics div{border-color:var(--line)}
+html[data-theme="dark"] .home-metrics strong{color:var(--ink)}
+html[data-theme="dark"] .home-metrics span,html[data-theme="dark"] .side-note{color:var(--muted)}
+html[data-theme="dark"] .home-section-title h2{color:var(--ink)}
+html[data-theme="dark"] .home-news-strip{background:#23345d;border:1px solid #3c5289;color:#fff}
+html[data-theme="dark"] .home-news-strip span,html[data-theme="dark"] .home-news-strip strong,html[data-theme="dark"] .home-news-strip b{color:#f2f5ff}
+html[data-theme="dark"] .rowitem,html[data-theme="dark"] .thumb{background:#202d42;color:var(--ink)}
+html[data-theme="dark"] .day{background:#151f2f;border-color:var(--line);color:var(--muted)}
+html[data-theme="dark"] .day.today{background:#202d4d;border-color:var(--accent);color:#b8c6ff}
+html[data-theme="dark"] .sheet{background:#151d2b;border-color:#35445d;color:var(--ink)}
+html[data-theme="dark"] .x{background:#26344a;color:var(--ink)}
+html[data-theme="dark"] .modal{background:rgba(0,0,0,.72)}
+html[data-theme="dark"] .pin-caption b{color:var(--ink)}
+html[data-theme="dark"] .pin-caption small{color:var(--muted)}
+html[data-theme="dark"] .pin-save{background:#182337;color:var(--ink);border:1px solid #43516a}
+html[data-theme="dark"] .pin-save.saved{background:var(--accent);color:#10182e}
+html[data-theme="dark"] .text-link{color:#9aafff}
+html[data-theme="dark"] .score{color:#9aafff}
+html[data-theme="dark"] .brand-card{border-color:var(--line)}
+html[data-theme="dark"] .brand-mark{background:#202d42}
+html[data-theme="dark"] .home-news-strip{cursor:pointer}
 </style></head>
 <body><div class="app">
 <header class="top"><div class="logo">STYLE<span>LAB</span></div><button class="iconbtn" onclick="openModal('profileModal')">◉</button></header>
@@ -234,7 +288,7 @@ button,a,[onclick],[role="button"],input,select,textarea{pointer-events:auto;tou
 <section id="myfits" class="page"><div class="hero"><div class="eyebrow">YOUR PERSONAL LOOKBOOK</div><h1>My Fits<span style="color:var(--accent)">.</span></h1><p>Save photos of your own outfits in a private gallery on this device.</p></div><div class="panel"><h3>Add a fit</h3><div class="formrow"><input id="fitName" class="field" placeholder="Outfit name (e.g. Everyday black)"></div><div class="formrow"><input id="fitPhoto" class="field" type="file" accept="image/*"></div><button class="btn primary" onclick="addFit()">＋ Save my fit</button><p class="notice">Photos stay in this browser on this device. Choose reasonably small images.</p></div><div class="sectionhead"><h2>My lookbook</h2></div><div id="myFitsGrid" class="grid"></div></section>
 <section id="brands" class="page"><div class="hero"><div class="eyebrow">DISCOVER THE LABELS</div><h1>Brand Explorer<span style="color:var(--accent)">.</span></h1><p>Explore established labels and streetwear brands. Open their official websites to learn more.</p></div><div class="formrow"><input id="brandSearch" class="field" placeholder="Search brands..." oninput="renderBrandExplorer()"></div><div id="brandExplorerGrid" class="grid"></div></section>
 <section id="favorites" class="page"><div class="hero"><div class="eyebrow">YOUR COLLECTION</div><h1>Favorites<span style="color:var(--accent)">.</span></h1><p>Products and inspiration you want to keep.</p></div><div id="favoritesGrid" class="grid"></div></section>
-<section id="profile" class="page"><div class="hero"><div class="eyebrow">PERSONALIZE YOUR EXPERIENCE</div><h1>My Style<span style="color:var(--accent)">.</span></h1><p>Set your fashion preferences.</p></div><div class="panel"><h3>Favorite style directions</h3><div class="chips" id="styleChips"><button class="chip" data-style="Streetwear">Streetwear</button><button class="chip" data-style="Minimal">Minimal</button><button class="chip" data-style="Luxury">Luxury</button><button class="chip" data-style="Techwear">Techwear</button><button class="chip" data-style="Vintage">Vintage</button><button class="chip" data-style="Casual">Casual</button></div><h3 style="margin-top:22px">Favorite brands</h3><div class="formrow"><input id="brandInput" class="field" placeholder="Add a brand"><button class="btn" onclick="addBrand()">Add</button></div><div id="brandList" class="chips"></div></div><div class="panel" style="margin-top:14px"><h3>Data & privacy</h3><p class="notice">Wardrobe items, outfits and preferences are stored locally in this browser using local storage. They are not uploaded to this GitHub repository. Clearing browser data can remove them, so an export/backup feature is planned.</p><button class="btn small" onclick="exportData()">Export my data</button></div></section>
+<section id="profile" class="page"><div class="hero"><div class="eyebrow">PERSONALIZE YOUR EXPERIENCE</div><h1>My Style<span style="color:var(--accent)">.</span></h1><p>Set your fashion preferences.</p></div><div class="panel"><h3>Favorite style directions</h3><div class="chips" id="styleChips"><button class="chip" data-style="Streetwear">Streetwear</button><button class="chip" data-style="Minimal">Minimal</button><button class="chip" data-style="Luxury">Luxury</button><button class="chip" data-style="Techwear">Techwear</button><button class="chip" data-style="Vintage">Vintage</button><button class="chip" data-style="Casual">Casual</button></div><h3 style="margin-top:22px">Favorite brands</h3><div class="formrow"><input id="brandInput" class="field" placeholder="Add a brand"><button class="btn" onclick="addBrand()">Add</button></div><div id="brandList" class="chips"></div></div><div class="panel" style="margin-top:14px"><h3>Appearance</h3><p class="notice">Wähle, wie STYLELAB aussehen soll. Deine Auswahl wird auf diesem Gerät gespeichert.</p><button class="btn primary" id="themeToggle" onclick="toggleTheme()">🌙 Nachtmodus aktivieren</button><p class="notice" id="themeStatus" style="margin-bottom:0">Aktuell: Tagmodus</p></div><div class="panel" style="margin-top:14px"><h3>Data & privacy</h3><p class="notice">Wardrobe items, outfits and preferences are stored locally in this browser using local storage. They are not uploaded to this GitHub repository. Clearing browser data can remove them, so an export/backup feature is planned.</p><button class="btn small" onclick="exportData()">Export my data</button></div></section>
 </main></div>
 <nav class="bottom"><div class="nav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="discover"><span>◉</span>News</button><button data-page="wardrobe"><span>▧</span>Wardrobe</button><button data-page="outfits"><span>◈</span>Outfits</button><button data-page="profile"><span>○</span>Profile</button></div></nav>
 <div class="modal" id="addModal"><div class="sheet"><button class="x" onclick="closeModal('addModal')">×</button><h2>Add clothing</h2><p class="notice">Add a piece to your personal wardrobe.</p><div class="formrow"><input id="itemName" class="field" placeholder="Name (e.g. Black hoodie)"></div><div class="formrow"><input id="itemBrand" class="field" placeholder="Brand (optional)"></div><div class="formrow"><select id="itemCategory" class="field"><option>Shoes</option><option>Tops</option><option>Bottoms</option><option>Jackets</option><option>Accessories</option></select></div><div class="formrow"><input id="itemColor" class="field" placeholder="Color (optional)"></div><div class="formrow"><input id="itemPhoto" type="file" accept="image/*" class="field"></div><button class="btn primary" onclick="addItem()">Save item</button></div></div>
@@ -261,6 +315,9 @@ const productDetails={
  d7:{description:'Fashion-Editorial. Der Artikel behandelt eine Kollektion und ist als News-/Inspirationseintrag gedacht.',release:'Artikel/News – kein Produkt-Release',price:'Kein Produktpreis angegeben',official:'https://www.vogue.es/'}
 };
 let wardrobe=JSON.parse(localStorage.getItem('sl_wardrobe')||'[]'),outfits=JSON.parse(localStorage.getItem('sl_outfits')||'[]'),favorites=JSON.parse(localStorage.getItem('sl_favs')||'[]'),plans=JSON.parse(localStorage.getItem('sl_plans')||'[]'),inspirationSaved=JSON.parse(localStorage.getItem('sl_inspiration')||'[]'),myFits=JSON.parse(localStorage.getItem('sl_myfits')||'[]'),styles=JSON.parse(localStorage.getItem('sl_styles')||'[]'),brands=JSON.parse(localStorage.getItem('sl_brands')||'[]'),wf='All',df='All',month=new Date();
+let currentTheme=localStorage.getItem('sl_theme')||'light';
+function applyTheme(){document.documentElement.dataset.theme=currentTheme;const b=document.getElementById('themeToggle');const s=document.getElementById('themeStatus');if(b)b.textContent=currentTheme==='dark'?'☀️ Tagmodus aktivieren':'🌙 Nachtmodus aktivieren';if(s)s.textContent=currentTheme==='dark'?'Aktuell: Nachtmodus':'Aktuell: Tagmodus'}
+function toggleTheme(){currentTheme=currentTheme==='dark'?'light':'dark';localStorage.setItem('sl_theme',currentTheme);applyTheme()}
 function persist(){localStorage.setItem('sl_wardrobe',JSON.stringify(wardrobe));localStorage.setItem('sl_outfits',JSON.stringify(outfits));localStorage.setItem('sl_favs',JSON.stringify(favorites));localStorage.setItem('sl_plans',JSON.stringify(plans));localStorage.setItem('sl_inspiration',JSON.stringify(inspirationSaved));localStorage.setItem('sl_myfits',JSON.stringify(myFits));localStorage.setItem('sl_styles',JSON.stringify(styles));localStorage.setItem('sl_brands',JSON.stringify(brands));render()}
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);if(id==='profile')renderProfile();if(id==='inspiration')renderInspiration();if(id==='myfits')renderFits();if(id==='brands')renderBrandExplorer()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
@@ -420,6 +477,7 @@ function addBrand(){let v=document.getElementById('brandInput').value.trim();if(
 function removeBrand(v){brands=brands.filter(x=>x!==v);persist()}
 function exportData(){let data={wardrobe,outfits,favorites,plans,styles,brands};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='stylelab-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function render(){document.getElementById('countWardrobe').textContent=wardrobe.length;document.getElementById('countOutfits').textContent=outfits.length;document.getElementById('countSaved').textContent=favorites.length;renderDiscover();renderWardrobe();renderOutfits();renderFavorites();renderProfile();renderInspiration();renderFits();renderBrandExplorer()}
+applyTheme();
 render();
 renderFashionNews();
 loadFashionNews();
