@@ -334,6 +334,21 @@ html,body{background:#090909;color:#f4f4f2}
 @media(max-width:600px){.inspiration-tools{grid-template-columns:1fr 1fr}.inspiration-tools input{grid-column:1/-1}.inspiration-tools .btn{grid-column:1/-1}.home-mast{background:#111}.mast-copy h1 em{color:#ddd}}
 @media(prefers-reduced-motion:reduce){.card,.pin-card{transition:none!important}}
 
+
+/* Refined neutral-black palette takes priority over legacy dark tokens */
+html[data-theme="dark"]{
+ --bg:#090909;--surface:#141414;--surface-soft:#1d1d1d;
+ --line:#303030;--ink:#f4f4f2;--muted:#a1a1a1;
+ --accent:#d9d9d6;--accent-dark:#fff;
+ --shadow:0 18px 50px rgba(0,0,0,.28)
+}
+html[data-theme="dark"] .home-mast{background:#151515;border-color:#292929}
+html[data-theme="dark"] .mast-copy h1{color:#f5f5f2}
+html[data-theme="dark"] .mast-copy h1 em{color:#d7d7d2}
+html[data-theme="dark"] .mast-copy p{color:#aaa}
+html[data-theme="dark"] .photo-stamp{background:#e7e7e3;color:#111}
+html[data-theme="dark"] .home-news-strip{background:#e7e7e3;color:#111}
+html[data-theme="dark"] .home-news-strip strong,html[data-theme="dark"] .home-news-strip b{color:#111}
 </style></head>
 <body><div class="app">
 <header class="top"><div class="logo">STYLE<span>LAB</span></div><button class="iconbtn" onclick="openModal('profileModal')">◉</button></header>
@@ -639,8 +654,8 @@ function importData(input){
    myFits=Array.isArray(data.myFits)?data.myFits:[];
    styles=Array.isArray(data.styles)?data.styles:[];
    brands=Array.isArray(data.brands)?data.brands:[];
-   if(data.currentTheme==='dark'||data.currentTheme==='light')currentTheme=data.currentTheme;
-   if(Array.isArray(data.fashionNews))fashionNews=data.fashionNews;
+   if(data.currentTheme==='dark'||data.currentTheme==='light'){currentTheme=data.currentTheme;localStorage.setItem('sl_theme',currentTheme);}
+   if(Array.isArray(data.fashionNews)){fashionNews=data.fashionNews;localStorage.setItem('sl_news',JSON.stringify(fashionNews));}
    persist();applyTheme();renderFashionNews();
    const status=document.getElementById('backupStatus');if(status)status.textContent='Backup erfolgreich importiert.';
   }catch(error){alert('Backup konnte nicht gelesen werden. Bitte wähle eine gültige STYLELAB-JSON-Datei.');}
