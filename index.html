@@ -25,7 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-sys
 button,input,select{font:inherit}
 button{cursor:pointer}
 .app{max-width:1320px;margin:0 auto;padding:0 30px 125px}
-.top{height:78px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;background:rgba(244,246,251,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.top{height:calc(78px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;background:rgba(244,246,251,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .logo{font-size:22px;font-weight:950;letter-spacing:3px;color:var(--ink)}
 .logo span{color:var(--accent)}
 .iconbtn,.pill,.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 16px;font-size:12px;font-weight:800;box-shadow:0 3px 12px rgba(32,53,105,.04)}
@@ -166,7 +166,7 @@ h3{margin:0;font-size:15px;font-weight:850}
 .home-news-strip b{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#cbd5ff}
 @media(max-width:850px){
  .app{padding:0 14px 120px}
- .top{height:68px}
+ .top{height:calc(68px + env(safe-area-inset-top,0px))}
  .page{padding-top:21px}
  .home-mast{grid-template-columns:1fr;min-height:0;border-radius:19px}
  .mast-copy{padding:35px 22px 30px}
