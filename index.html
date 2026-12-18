@@ -397,6 +397,28 @@ h2{font-size:25px;letter-spacing:-1.1px;font-weight:850}
  .nav button{flex-direction:column}
 }
 
+
+/* CLICK/TAP FIX — keep decorative layers below interactive content */
+html,body{pointer-events:auto}
+.app,.app main,.page{position:relative;z-index:1}
+.top{position:sticky;z-index:40}
+.bottom{z-index:60;pointer-events:none}
+.bottom .nav{position:relative;z-index:61;pointer-events:auto}
+button,a,[onclick],[role="button"],input,select,textarea{pointer-events:auto;touch-action:manipulation}
+.home-mast,.mast-copy,.mast-photo,.editorial-categories,.quick-card,.quick-card .visual{position:relative}
+.mast-photo:after,.quick-card .visual:after,.pin-image:after{pointer-events:none!important}
+.photo-stamp{pointer-events:none}
+.modal{z-index:100}
+.modal .sheet,.modal button,.modal input,.modal select{pointer-events:auto}
+@media(max-width:850px){
+ .bottom{position:fixed;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;width:auto;z-index:60}
+ .bottom .nav{width:100%;display:flex;flex-direction:row;pointer-events:auto}
+}
+@media(min-width:851px){
+ .bottom{position:fixed;top:105px;bottom:auto;left:18px;right:auto;z-index:60}
+ .bottom .nav{display:flex;flex-direction:column;pointer-events:auto}
+}
+
 </style></head>
 <body><div class="app">
 <header class="top"><div class="logo">STYLE<span>LAB</span></div><button class="iconbtn" onclick="openModal('profileModal')">◉</button></header>
