@@ -1,491 +1,12 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta id="themeColorMeta" name="theme-color" content="#f4f6fb"><title>STYLELAB</title>
-<style>:root{
- color-scheme:light;
- --bg:#f4f6fb;
- --surface:#ffffff;
- --surface-soft:#eaf0fb;
- --line:#e1e6f0;
- --ink:#17213a;
- --muted:#758099;
- --accent:#4567f5;
- --accent-dark:#2948ce;
- --shadow:0 12px 35px rgba(32,53,105,.08);
-}
-*{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none}
-body{overscroll-behavior:none}
-button,a,[role="button"],.chip,.nav button,.pin-image,.iconbtn,.pill,.btn{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:3px}
-button:active,.btn:active,.chip:active,.nav button:active,.pin-image:active{transform:scale(.975);transition:transform 120ms cubic-bezier(.23,1,.32,1)}
-input,select,textarea,.field{font-size:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.2px}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.app{max-width:1320px;margin:0 auto;padding:0 30px 125px}
-.top{height:calc(78px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;background:rgba(244,246,251,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.logo{font-size:22px;font-weight:950;letter-spacing:3px;color:var(--ink)}
-.logo span{color:var(--accent)}
-.iconbtn,.pill,.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:11px 16px;font-size:12px;font-weight:800;box-shadow:0 3px 12px rgba(32,53,105,.04)}
-.iconbtn{width:43px;height:43px;padding:0;border-radius:50%;font-size:18px}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:white;box-shadow:0 7px 18px rgba(69,103,245,.22)}
-.btn.primary:active,.btn:active{transform:translateY(1px)}
-.btn.small{padding:8px 11px;font-size:11px}
-.page{display:none;padding-top:27px}
-.page.active{display:block}
-.eyebrow{font-size:10px;font-weight:900;letter-spacing:1.9px;text-transform:uppercase;color:var(--accent)}
-.hero{padding:35px 0 25px}
-.hero h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-4px;font-weight:950;margin:12px 0;color:var(--ink)}
-.hero p,.muted{color:var(--muted);font-size:14px;line-height:1.7;max-width:650px}
-h2{font-size:25px;line-height:1.1;letter-spacing:-1px;margin:0 0 16px;font-weight:900}
-h3{margin:0;font-size:15px;font-weight:850}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:32px 0 15px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:19px;overflow:hidden;min-width:0;box-shadow:var(--shadow)}
-.visual{height:185px;background:linear-gradient(145deg,#e6ebf6,#d5deef);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.visual:before{content:"";position:absolute;width:145px;height:145px;border-radius:50%;background:#fff8}
-.visual .symbol{font-size:62px;color:var(--accent);z-index:1}
-.visual.has-image:before{display:none}
-.visual img.product-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.visual .tag{position:absolute;top:11px;left:11px;font-size:9px;letter-spacing:.8px;background:#fff;color:var(--ink);border-radius:99px;padding:7px 10px;z-index:2;font-weight:900}
-.cardbody{padding:14px 15px}
-.cardbody p{margin:6px 0;color:var(--muted);font-size:12px;line-height:1.5}
-.cardfoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
-.heart{background:none;border:0;color:#9aa4b8;font-size:21px;padding:0}
-.heart.on{color:#f05b82}
-.score{color:var(--accent);font-size:10px;font-weight:950;letter-spacing:.7px}
-.feature{border:1px solid var(--line);border-radius:22px;padding:22px;background:linear-gradient(135deg,#e9efff,#fff 72%);box-shadow:var(--shadow)}
-.feature h2{font-size:28px}.feature p{max-width:520px;color:var(--muted);line-height:1.6}
-.two{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:var(--shadow)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:var(--surface);border:1px solid var(--line);padding:16px;border-radius:16px;box-shadow:var(--shadow)}
-.stat strong{font-size:25px;display:block;color:var(--ink)}
-.stat span{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.6px}
-.empty{padding:35px 20px;text-align:center;border:1px dashed #cbd4e5;border-radius:18px;color:var(--muted);background:#fff}
-.empty b{display:block;color:var(--ink);margin-bottom:8px}
-.formrow{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
-.field{min-width:0;background:#f9faff;border:1px solid var(--line);border-radius:11px;color:var(--ink);padding:13px;flex:1}
-.field::placeholder{color:#9aa4b8}
-.upload{display:none}
-.chips{display:flex;gap:8px;overflow:auto;padding:3px 0 12px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#65718b;border-radius:99px;padding:10px 14px;font-size:11px;font-weight:800}
-.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.notice{font-size:11px;color:var(--muted);line-height:1.6}
-.hide{display:none!important}
-.bottom{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:0;right:0;z-index:60;padding:0 12px;background:transparent;border:0;display:flex;justify-content:center;pointer-events:none}
-.nav{width:min(590px,100%);display:flex;justify-content:space-around;gap:3px;padding:9px 10px;background:rgba(23,33,58,.96);border:1px solid #35415f;border-radius:16px;box-shadow:0 12px 40px rgba(20,30,55,.24);pointer-events:auto;backdrop-filter:blur(18px)}
-.nav button{flex:1;min-width:0;background:none;border:0;color:#aab4ca;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 8px;border-radius:10px;font-weight:750}
-.nav button span{font-size:19px}
-.nav button.active{color:#fff;background:#3d5de0}
-.modal{display:none;position:fixed;inset:0;background:rgba(17,27,51,.55);backdrop-filter:blur(6px);z-index:100;align-items:end;justify-content:center}
-.modal.show{display:flex}
-.sheet{background:#fff;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:23px;width:min(600px,100%);max-height:88vh;overflow:auto;color:var(--ink);box-shadow:0 -15px 50px #17213a22}
-.sheet h2{margin-bottom:6px}
-.x{float:right;background:#f0f3fa;border:0;border-radius:50%;width:35px;height:35px;color:var(--ink);font-size:23px}
-.list{display:grid;gap:9px}
-.rowitem{display:flex;gap:12px;align-items:center;background:#f2f5fb;padding:11px;border-radius:13px}
-.thumb{width:55px;height:55px;border-radius:11px;background:#e1e8f7;display:grid;place-items:center;font-size:25px;flex-shrink:0}
-.rowitem small{color:var(--muted);display:block;margin-top:4px}
-.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.day{background:#fff;border:1px solid var(--line);border-radius:10px;min-height:54px;padding:6px;font-size:11px;color:var(--muted)}
-.day.today{border-color:var(--accent);color:var(--accent);background:#eef1ff}
-.spin{perspective:700px}
-.spin .visual{transform-style:preserve-3d;animation:turn 7s linear infinite}
-@keyframes turn{0%{transform:rotateY(-13deg)}50%{transform:rotateY(13deg)}100%{transform:rotateY(-13deg)}}
-.news-card{display:block;color:inherit;text-decoration:none;min-width:0}
-.news-card .visual{overflow:hidden}
-.news-card .product-image{width:100%;height:100%;object-fit:cover}
-.news-card .cardbody p{line-height:1.5}
-.news-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:var(--muted)}
-.brand-mark{height:115px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8edfb,#dce5f8);font-size:25px;font-weight:950;letter-spacing:1px;text-align:center;padding:12px;color:var(--ink)}
-.brand-card{color:inherit;text-decoration:none}
-.quick-grid .quick-card{cursor:pointer;transition:transform .2s,box-shadow .2s}
-.quick-grid .quick-card:active{transform:scale(.985)}
-.quick-card .visual{height:205px;background:#e1e7f2}
-.quick-card .visual:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(13,22,44,.58));pointer-events:none}
-.quick-card .visual img.product-image{object-fit:cover;filter:saturate(.88);transition:transform .4s}
-@media (hover:hover) and (pointer:fine){.quick-card:hover .visual img.product-image{transform:scale(1.035)}}
-.quick-card .quick-icon{position:absolute;z-index:2;left:14px;bottom:12px;font-size:11px;color:white;font-weight:900;letter-spacing:1px}
-.brand-card{overflow:hidden}
-.inspiration-board{columns:3;column-gap:14px;margin-top:16px}
-.pin-card{display:inline-block;width:100%;break-inside:avoid;margin:0 0 15px;background:transparent;overflow:hidden}
-.pin-image{position:relative;display:block;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:#e1e7f2;text-align:left;cursor:pointer}
-.pin-image img{display:block;width:100%;object-fit:cover;min-height:145px}
-.pin-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(13,22,44,.4));pointer-events:none}
-.pin-save{position:absolute;z-index:2;top:9px;right:9px;background:#fff;border:0;border-radius:99px;padding:8px 11px;color:var(--ink);font-size:10px;font-weight:900;box-shadow:0 3px 12px #0002}
-.pin-save.saved{background:var(--accent);color:white}
-.pin-style{position:absolute;z-index:2;left:9px;bottom:9px;padding:6px 9px;border-radius:99px;background:#17213a;color:#fff;font-size:9px;letter-spacing:.5px}
-.pin-caption{padding:8px 2px 3px}
-.pin-caption b{display:block;font-size:12px}
-.pin-caption small{display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.4}
-.inspiration-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 28px}.inspiration-tabs .chip{font-size:14px;padding:12px 18px}.inspiration-tabs .chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.pin-source{display:inline-block;margin-top:7px;color:var(--accent);font-size:10px;font-weight:800;text-decoration:none}
-.pin-source:hover{text-decoration:underline}
-/* Home screen: new split layout and image-led category cards */
-.home-mast{display:grid;grid-template-columns:1.03fr .97fr;min-height:465px;background:#e8edfa;border:1px solid #dce4f4;border-radius:25px;overflow:hidden;position:relative}
-.mast-copy{padding:48px 42px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;z-index:1}
-.mast-copy .eyebrow{color:var(--accent-dark)}
-.mast-copy h1{font-size:clamp(60px,8.5vw,110px);line-height:.82;letter-spacing:-8px;margin:22px 0;font-weight:1000;color:#17213a}
-.mast-copy h1 em{font-style:normal;color:var(--accent)}
-.mast-copy p{max-width:340px;font-size:14px;line-height:1.7;color:#5e6a84;margin:0 0 23px}
-.mast-photo{position:relative;min-height:465px;background:#d7dfef}
-.mast-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 35%;filter:saturate(.82)}
-.mast-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17213a55,transparent 55%);pointer-events:none}
-.photo-stamp{position:absolute;right:18px;bottom:18px;background:var(--accent);color:#fff;padding:12px 15px;font-size:11px;line-height:1.05;font-weight:950;letter-spacing:1px;transform:rotate(-5deg);border-radius:8px;pointer-events:none;z-index:1}
-.mast-index{position:absolute;bottom:14px;left:42px;font-size:9px;font-weight:900;letter-spacing:1.4px;color:#758099}
-.home-metrics{display:grid;grid-template-columns:repeat(3,1fr);padding:21px 0 24px;border-bottom:1px solid var(--line);margin-top:5px}
-.home-metrics div{display:flex;flex-direction:column;gap:5px;border-right:1px solid var(--line);padding-left:22px}
-.home-metrics div:first-child{padding-left:0}
-.home-metrics div:last-child{border:0}
-.home-metrics strong{font-size:31px;font-weight:950;line-height:1;color:var(--ink)}
-.home-metrics span{font-size:8px;letter-spacing:1px;color:var(--muted);font-weight:900}
-.home-section-title{display:flex;align-items:end;justify-content:space-between;margin:46px 0 18px}
-.home-section-title h2{font-size:clamp(30px,4vw,45px);letter-spacing:-2px;margin:8px 0 0}
-.home-section-title h2 span{font-size:12px;vertical-align:top;color:var(--accent);margin-left:4px}
-.side-note{text-align:right;font-size:8px;line-height:1.5;letter-spacing:1.2px;font-weight:900;color:var(--muted)}
-.editorial-categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.editorial-categories .quick-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
-.editorial-categories .quick-card .visual{height:235px;background:#e1e7f2}
-.editorial-categories .quick-card .cardbody{padding:14px 15px 17px;position:relative}
-.editorial-categories .quick-card .cardbody h3{font-size:17px}
-.editorial-categories .quick-card .cardbody p{font-size:11px}
-.category-arrow{position:absolute;right:15px;top:15px;color:var(--accent);font-size:19px;font-weight:900}
-#homeTrending{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 16px;scroll-snap-type:x mandatory;grid-template-columns:none}
-#homeTrending>.card{flex:0 0 255px;scroll-snap-align:start}
-#homeTrending .visual{height:180px}
-#homeTrending::-webkit-scrollbar{height:4px}
-#homeTrending::-webkit-scrollbar-thumb{background:#c2cce0;border-radius:99px}
-.text-link{border:0;background:transparent;color:var(--accent);font-size:11px;font-weight:900;padding:8px 0}
-.home-news-strip{margin-top:35px;background:#17213a;color:white;padding:25px 28px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer}
-.home-news-strip span{font-size:9px;letter-spacing:1.5px;color:#aebeff;font-weight:900}
-.home-news-strip strong{font-size:clamp(18px,3vw,27px);letter-spacing:-1px;color:white}
-.home-news-strip b{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#cbd5ff}
-@media(max-width:850px){
- .app{padding:0 14px 120px}
- .top{height:calc(68px + env(safe-area-inset-top,0px))}
- .page{padding-top:21px}
- .home-mast{grid-template-columns:1fr;min-height:0;border-radius:19px}
- .mast-copy{padding:35px 22px 30px}
- .mast-copy h1{font-size:clamp(62px,15vw,84px);letter-spacing:-6px}
- .mast-photo{height:285px;min-height:285px}
- .mast-index{left:22px;bottom:12px}
- .home-metrics{padding:17px 0}
- .home-metrics div{padding-left:10px}
- .home-metrics strong{font-size:24px}
- .home-metrics span{font-size:7px;letter-spacing:.5px}
- .home-section-title{margin:37px 0 15px}
- .editorial-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .editorial-categories .quick-card .visual{height:175px}
- .editorial-categories .quick-card .cardbody{padding:12px}
- .editorial-categories .quick-card .cardbody h3{font-size:15px}
- .grid{gap:11px}
- .inspiration-board{columns:2;column-gap:10px}
- .pin-card{margin-bottom:12px}
- .two{grid-template-columns:1fr}
- .bottom{bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;padding:0}
- .nav{width:100%;padding:7px 5px;border-radius:15px}
- .nav button{min-height:48px;font-size:9px;padding:5px 2px}
- .nav button span{font-size:18px}
- .home-news-strip{padding:20px 16px;gap:8px;flex-wrap:wrap}
- .home-news-strip span{width:100%}
- .home-news-strip b{margin-left:auto}
-}
-@media(max-width:430px){
- .hero h1{font-size:42px;letter-spacing:-2.8px}
- .editorial-categories .quick-card .visual{height:150px}
- .editorial-categories .quick-card .cardbody h3{font-size:14px}
- .home-section-title h2{font-size:30px}
- .home-news-strip strong{font-size:18px}
- .nav button{font-size:8px}
-}
-@media (prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
- html{scroll-behavior:auto}
-}
-@media (prefers-reduced-transparency:reduce){
- .top,.nav,.modal{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
- .top{background:var(--bg)!important}
- .nav{background:#17213a!important}
- .modal{background:rgba(17,27,51,.88)!important}
-}
-@media (hover:hover) and (pointer:fine){
- .btn:hover,.iconbtn:hover,.pill:hover,.chip:hover{filter:brightness(.98)}
- .pin-image:hover img{transform:scale(1.025)}
-}
-@media(min-width:851px){
- .app{padding-bottom:70px}
- .bottom{bottom:14px;top:auto;left:0;right:0}
- .nav{width:min(590px,100%)}
-}
-html,body{pointer-events:auto}
-.app,.app main,.page{position:relative;z-index:1}
-.bottom{z-index:60;pointer-events:none}
-.bottom .nav{position:relative;z-index:61;pointer-events:auto}
-button,a,[onclick],[role="button"],input,select,textarea{pointer-events:auto;touch-action:manipulation}
-.mast-photo:after,.quick-card .visual:after,.pin-image:after{pointer-events:none!important}
-.modal{z-index:100}
-.modal .sheet,.modal button,.modal input,.modal select{pointer-events:auto}
-
-/* User-selectable dark appearance */
-html[data-theme="dark"]{
- color-scheme:dark;
- --bg:#0c111b;--surface:#151d2b;--surface-soft:#1d293b;
- --line:#2b384d;--ink:#edf2ff;--muted:#9ba9c0;
- --accent:#7894ff;--accent-dark:#9aafff;
- --shadow:0 12px 35px rgba(0,0,0,.2);
- background:var(--bg)
-}
-html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
-html[data-theme="dark"] .top{background:rgba(12,17,27,.94);border-color:var(--line)}
-html[data-theme="dark"] .logo{color:var(--ink)}
-html[data-theme="dark"] .iconbtn,html[data-theme="dark"] .pill,html[data-theme="dark"] .btn{background:#1b2638;border-color:#35445d;color:var(--ink);box-shadow:none}
-html[data-theme="dark"] .btn.primary{background:var(--accent);border-color:var(--accent);color:#10182e}
-html[data-theme="dark"] .hero h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3{color:var(--ink)}
-html[data-theme="dark"] .hero p,html[data-theme="dark"] .muted,html[data-theme="dark"] .notice{color:var(--muted)}
-html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] .stat,html[data-theme="dark"] .feature{background:var(--surface);border-color:var(--line);box-shadow:var(--shadow);color:var(--ink)}
-html[data-theme="dark"] .cardbody p{color:var(--muted)}
-html[data-theme="dark"] .field{background:#101827;border-color:#35445d;color:var(--ink)}
-html[data-theme="dark"] .field::placeholder{color:#7888a3}
-html[data-theme="dark"] .chip{background:#172235;border-color:#35445d;color:#bdc9df}
-html[data-theme="dark"] .chip.active{background:var(--accent);border-color:var(--accent);color:#10182e}
-html[data-theme="dark"] .empty{background:#141e2d;border-color:#43516a;color:var(--muted)}
-html[data-theme="dark"] .empty b{color:var(--ink)}
-html[data-theme="dark"] .visual,html[data-theme="dark"] .quick-card .visual,html[data-theme="dark"] .brand-mark{background:#202d42;color:var(--ink)}
-html[data-theme="dark"] .editorial-categories .quick-card{background:var(--surface);border-color:var(--line)}
-html[data-theme="dark"] .home-mast{background:#172235;border-color:#2b3b56}
-html[data-theme="dark"] .mast-copy h1{color:var(--ink)}
-html[data-theme="dark"] .mast-copy p{color:#b5c2d8}
-html[data-theme="dark"] .mast-copy .eyebrow{color:#9aafff}
-html[data-theme="dark"] .mast-index{color:#a1aec4}
-html[data-theme="dark"] .home-metrics{border-color:var(--line)}
-html[data-theme="dark"] .home-metrics div{border-color:var(--line)}
-html[data-theme="dark"] .home-metrics strong{color:var(--ink)}
-html[data-theme="dark"] .home-metrics span,html[data-theme="dark"] .side-note{color:var(--muted)}
-html[data-theme="dark"] .home-section-title h2{color:var(--ink)}
-html[data-theme="dark"] .home-news-strip{background:#23345d;border:1px solid #3c5289;color:#fff}
-html[data-theme="dark"] .home-news-strip span,html[data-theme="dark"] .home-news-strip strong,html[data-theme="dark"] .home-news-strip b{color:#f2f5ff}
-html[data-theme="dark"] .rowitem,html[data-theme="dark"] .thumb{background:#202d42;color:var(--ink)}
-html[data-theme="dark"] .day{background:#151f2f;border-color:var(--line);color:var(--muted)}
-html[data-theme="dark"] .day.today{background:#202d4d;border-color:var(--accent);color:#b8c6ff}
-html[data-theme="dark"] .sheet{background:#151d2b;border-color:#35445d;color:var(--ink)}
-html[data-theme="dark"] .x{background:#26344a;color:var(--ink)}
-html[data-theme="dark"] .modal{background:rgba(0,0,0,.72)}
-html[data-theme="dark"] .pin-caption b{color:var(--ink)}
-html[data-theme="dark"] .pin-caption small{color:var(--muted)}
-html[data-theme="dark"] .pin-save{background:#182337;color:var(--ink);border:1px solid #43516a}
-html[data-theme="dark"] .pin-save.saved{background:var(--accent);color:#10182e}
-html[data-theme="dark"] .text-link{color:#9aafff}
-html[data-theme="dark"] .score{color:#9aafff}
-html[data-theme="dark"] .brand-card{border-color:var(--line)}
-html[data-theme="dark"] .brand-mark{background:#202d42}
-html[data-theme="dark"] .home-news-strip{cursor:pointer}
-
-/* STYLELAB 2.0 — dark editorial system */
-:root{color-scheme:dark;--bg:#090909;--surface:#141414;--surface-soft:#1d1d1f;--line:#303033;--ink:#f4f4f2;--muted:#a1a1a1;--accent:#d9d9d6;--accent-dark:#fff;--shadow:0 18px 50px rgba(0,0,0,.28)}
-html,body{background:#090909;color:#f4f4f2}
-.top{background:rgba(9,9,9,.88);border-color:#292929}
-.logo span{color:#cfcfcb}
-.btn.primary,.chip.active,.nav button.active{background:#e8e8e5;border-color:#e8e8e5;color:#111}
-.nav{background:rgba(18,18,18,.94);border-color:#333;box-shadow:0 16px 48px #0009}
-.nav button{color:#aaa}
-.card,.panel,.stat,.feature,.editorial-categories .quick-card{background:#141414;border-color:#292929;box-shadow:0 16px 42px #0005}
-.cardbody p,.muted,.hero p,.notice{color:#a1a1a1}
-.visual,.quick-card .visual,.brand-mark{background:#202020}
-.feature{background:linear-gradient(135deg,#1d1d1d,#111 75%)}
-.home-mast{background:#151515;border-color:#292929}
-.mast-copy h1{color:#f5f5f2}
-.mast-copy h1 em{color:#d7d7d2}
-.mast-copy .eyebrow,.eyebrow,.score{color:#d0d0ca}
-.mast-copy p{color:#aaa}
-.mast-photo{background:#202020}
-.photo-stamp{background:#e7e7e3;color:#111}
-.home-metrics{border-color:#292929}
-.home-metrics div{border-color:#292929}
-.home-metrics strong{color:#f4f4f2}
-.home-news-strip{background:#e7e7e3;color:#111}
-.home-news-strip strong,.home-news-strip b{color:#111}
-.home-news-strip span{color:#555}
-.field{background:#1b1b1b;border-color:#333;color:#f4f4f2}
-.field::placeholder{color:#777}
-.chip{background:#171717;border-color:#333;color:#bbb}
-.empty{background:#141414;border-color:#444;color:#aaa}
-.empty b{color:#f4f4f2}
-.sheet{background:#141414;border-color:#333;color:#f4f4f2}
-.x,.rowitem,.thumb{background:#242424;color:#f4f4f2}
-.day{background:#141414;border-color:#333}
-.day.today{background:#292929;border-color:#ddd;color:#fff}
-.pin-image{background:#222}
-.pin-save{background:#f1f1ed;color:#111}
-.pin-save.saved{background:#bcbcb5;color:#111}
-.pin-style{background:#111;color:#fff}
-.brand-mark{color:#f4f4f2}
-.text-link{color:#eee}
-.inspiration-tools{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(130px,.8fr) auto;gap:10px;margin:12px 0 18px}
-.inspiration-tools .field{width:100%;min-width:0}
-.inspiration-tools .btn{white-space:nowrap}
-.pin-card{transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .25s}
-.pin-card:active{transform:scale(.985)}
-.card{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
-@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-3px);border-color:#555;box-shadow:0 22px 55px #0008}}
-@media(max-width:600px){.inspiration-tools{grid-template-columns:1fr 1fr}.inspiration-tools input{grid-column:1/-1}.inspiration-tools .btn{grid-column:1/-1}.home-mast{background:#111}.mast-copy h1 em{color:#ddd}}
-@media(prefers-reduced-motion:reduce){.card,.pin-card{transition:none!important}}
-
-
-/* Refined neutral-black palette takes priority over legacy dark tokens */
-html[data-theme="dark"]{
- --bg:#090909;--surface:#141414;--surface-soft:#1d1d1d;
- --line:#303030;--ink:#f4f4f2;--muted:#a1a1a1;
- --accent:#d9d9d6;--accent-dark:#fff;
- --shadow:0 18px 50px rgba(0,0,0,.28)
-}
-html[data-theme="dark"] .home-mast{background:#151515;border-color:#292929}
-html[data-theme="dark"] .mast-copy h1{color:#f5f5f2}
-html[data-theme="dark"] .mast-copy h1 em{color:#d7d7d2}
-html[data-theme="dark"] .mast-copy p{color:#aaa}
-html[data-theme="dark"] .photo-stamp{background:#e7e7e3;color:#111}
-html[data-theme="dark"] .home-news-strip{background:#e7e7e3;color:#111}
-html[data-theme="dark"] .home-news-strip strong,html[data-theme="dark"] .home-news-strip b{color:#111}
-
-/* STYLELAB bespoke editorial layer, informed by open editorial design-system patterns */
-:root{--sl-page:#f2f0eb;--sl-paper:#faf9f6;--sl-ink:#171715;--sl-muted:#77756f;--sl-rule:#d8d5ce;--sl-accent:#8c3f2f;--sl-display:Georgia,"Times New Roman",serif;--sl-ui:Arial,Helvetica,sans-serif}
-html[data-theme="light"]{color-scheme:light;--bg:var(--sl-page);--surface:var(--sl-paper);--surface-soft:#e9e6df;--line:var(--sl-rule);--ink:var(--sl-ink);--muted:var(--sl-muted);--accent:var(--sl-accent);--accent-dark:#713326;--shadow:none;background:var(--sl-page)}
-html[data-theme="light"] body{background:var(--sl-page);color:var(--sl-ink);font-family:var(--sl-ui);letter-spacing:0}
-html[data-theme="light"] .top{background:var(--sl-page);border-bottom:1px solid var(--sl-ink);backdrop-filter:none}
-html[data-theme="light"] .logo{font-size:19px;letter-spacing:2.6px;font-weight:800}.logo span{color:var(--sl-accent)}
-html[data-theme="light"] .hero h1,html[data-theme="light"] .mast-copy h1,html[data-theme="light"] .home-section-title h2{font-family:var(--sl-display);font-weight:400;letter-spacing:-.055em}
-html[data-theme="light"] .hero h1{font-size:clamp(42px,7vw,72px);line-height:.98}
-html[data-theme="light"] h2,html[data-theme="light"] h3{font-family:var(--sl-ui);font-weight:650;letter-spacing:-.025em}
-html[data-theme="light"] .eyebrow{font-size:9px;letter-spacing:2px;color:var(--sl-accent);font-weight:700}
-html[data-theme="light"] .card,html[data-theme="light"] .panel,html[data-theme="light"] .stat,html[data-theme="light"] .feature,html[data-theme="light"] .editorial-categories .quick-card{background:var(--sl-paper);border:1px solid var(--sl-rule);border-radius:2px;box-shadow:none}
-html[data-theme="light"] .cardbody{padding:13px 13px 15px}
-html[data-theme="light"] .visual,html[data-theme="light"] .quick-card .visual{background:#e5e1d9;border-radius:0}
-html[data-theme="light"] .visual:before{display:none}
-html[data-theme="light"] .field{background:var(--sl-paper);border:1px solid #c9c5bc;border-radius:2px;box-shadow:none}
-html[data-theme="light"] .btn,html[data-theme="light"] .iconbtn,html[data-theme="light"] .pill{background:transparent;border:1px solid var(--sl-ink);border-radius:2px;box-shadow:none;text-transform:uppercase;letter-spacing:.08em;font-size:10px;font-weight:700}
-html[data-theme="light"] .btn.primary{background:var(--sl-ink);border-color:var(--sl-ink);color:#fff}
-html[data-theme="light"] .chip{background:transparent;border:1px solid var(--sl-rule);border-radius:2px;color:var(--sl-muted)}
-html[data-theme="light"] .chip.active{background:var(--sl-ink);border-color:var(--sl-ink);color:#fff}
-html[data-theme="light"] .nav{width:100%;max-width:none;gap:0;padding:7px 12px max(7px,env(safe-area-inset-bottom));border:0;border-top:1px solid var(--sl-rule);border-radius:0;background:rgba(242,240,235,.97);box-shadow:none;backdrop-filter:none}
-html[data-theme="light"] .bottom{left:0;right:0;bottom:0;padding:0}
-html[data-theme="light"] .nav button{color:#77756f;border-radius:0;font-size:9px}
-html[data-theme="light"] .nav button.active{background:transparent;color:var(--sl-ink);box-shadow:inset 0 -2px var(--sl-accent)}
-html[data-theme="light"] .home-mast{grid-template-columns:.9fr 1.1fr;min-height:510px;background:#e7e3da;border:0;border-radius:0}
-html[data-theme="light"] .mast-copy{padding:clamp(25px,5vw,62px)}
-html[data-theme="light"] .mast-copy h1{font-family:var(--sl-display);font-size:clamp(58px,8vw,104px);font-weight:400;line-height:.86;letter-spacing:-.075em;color:var(--sl-ink)}
-html[data-theme="light"] .mast-copy h1 em{color:var(--sl-accent);font-style:italic}
-html[data-theme="light"] .mast-copy p{color:#5d5a54;max-width:290px}
-html[data-theme="light"] .mast-photo{min-height:510px;background:#d7d2c8}
-html[data-theme="light"] .mast-photo img{filter:none}
-html[data-theme="light"] .mast-photo:after{display:none}
-html[data-theme="light"] .photo-stamp{right:18px;bottom:18px;background:var(--sl-paper);color:var(--sl-ink);border-radius:0;transform:none;font-size:9px;letter-spacing:1.6px}
-html[data-theme="light"] .mast-index{color:#716d65}
-html[data-theme="light"] .home-metrics{border-color:var(--sl-ink)}
-html[data-theme="light"] .home-metrics div{border-color:var(--sl-rule)}
-html[data-theme="light"] .home-metrics strong{font-family:var(--sl-display);font-weight:400;font-size:34px}
-html[data-theme="light"] .home-metrics span{letter-spacing:1.2px;font-size:8px}
-html[data-theme="light"] .home-section-title{border-bottom:1px solid var(--sl-ink);padding-bottom:13px}
-html[data-theme="light"] .home-section-title h2{font-size:clamp(32px,4vw,48px);font-weight:400}
-html[data-theme="light"] .editorial-categories{gap:12px}
-html[data-theme="light"] .editorial-categories .quick-card .visual{height:245px}
-html[data-theme="light"] .editorial-categories .quick-card .cardbody h3{font-size:16px}
-html[data-theme="light"] .category-arrow{color:var(--sl-accent)}
-html[data-theme="light"] .home-news-strip{background:var(--sl-ink);border-radius:0}
-html[data-theme="light"] .home-news-strip span{color:#c6bdb0}
-html[data-theme="light"] .home-news-strip b{color:#e8e2d8}
-html[data-theme="light"] .inspiration-board{columns:3;column-gap:13px}
-html[data-theme="light"] .pin-card{margin-bottom:20px}
-html[data-theme="light"] .pin-image{border-radius:0;background:#e3dfd7}
-html[data-theme="light"] .pin-image:after{display:none}
-html[data-theme="light"] .pin-image img{transition:transform .35s ease;min-height:0}
-html[data-theme="light"] .pin-save{top:8px;right:8px;border-radius:0;background:rgba(250,249,246,.94);box-shadow:none}
-html[data-theme="light"] .pin-save.saved{background:var(--sl-ink);color:white}
-html[data-theme="light"] .pin-style{left:8px;bottom:8px;background:var(--sl-paper);color:var(--sl-ink);border-radius:0}
-html[data-theme="light"] .pin-caption b{font-size:13px;font-weight:600}
-html[data-theme="light"] .pin-source{color:var(--sl-accent)}
-html[data-theme="light"] .modal{background:rgba(20,19,17,.55);backdrop-filter:blur(3px)}
-html[data-theme="light"] .sheet{background:var(--sl-paper);border:1px solid var(--sl-rule);border-radius:2px;color:var(--sl-ink);box-shadow:none}
-html[data-theme="light"] .rowitem,html[data-theme="light"] .thumb{background:#eeece6;border-radius:2px}
-html[data-theme="light"] .empty{background:transparent;border:1px dashed #bdb8ae;border-radius:2px}
-html[data-theme="light"] .brand-mark{background:#e9e5dc;border-radius:0}
-html[data-theme="light"] .score,html[data-theme="light"] .heart.on{color:var(--sl-accent)}
-html[data-theme="light"] .quick-card .visual:after{background:linear-gradient(0deg,rgba(0,0,0,.42),transparent 40%)}
-html[data-theme="dark"]{--bg:#10100f;--surface:#191918;--surface-soft:#222220;--line:#393833;--ink:#f1eee8;--muted:#a6a198;--accent:#c17a61;--accent-dark:#d69a82;--shadow:none;color-scheme:dark;background:#10100f}
-html[data-theme="dark"] body{background:#10100f;color:#f1eee8;font-family:Arial,Helvetica,sans-serif;letter-spacing:0}
-html[data-theme="dark"] .top{background:#10100f;border-color:#393833;backdrop-filter:none}
-html[data-theme="dark"] .logo{font-family:Arial,Helvetica,sans-serif;letter-spacing:2.6px}
-html[data-theme="dark"] .logo span{color:#c17a61}
-html[data-theme="dark"] .hero h1,html[data-theme="dark"] .mast-copy h1,html[data-theme="dark"] .home-section-title h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.055em}
-html[data-theme="dark"] .hero h1{font-size:clamp(42px,7vw,72px);line-height:.98}
-html[data-theme="dark"] .eyebrow{color:#c17a61;font-size:9px;letter-spacing:2px}
-html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] .stat,html[data-theme="dark"] .feature,html[data-theme="dark"] .editorial-categories .quick-card{background:#191918;border:1px solid #393833;border-radius:2px;box-shadow:none}
-html[data-theme="dark"] .visual,html[data-theme="dark"] .quick-card .visual{background:#242320;border-radius:0}
-html[data-theme="dark"] .visual:before{display:none}
-html[data-theme="dark"] .field{background:#191918;border:1px solid #4a4841;border-radius:2px;color:#f1eee8}
-html[data-theme="dark"] .btn,html[data-theme="dark"] .iconbtn,html[data-theme="dark"] .pill{background:transparent;border:1px solid #77736a;border-radius:2px;box-shadow:none;text-transform:uppercase;letter-spacing:.08em;font-size:10px}
-html[data-theme="dark"] .btn.primary{background:#f1eee8;color:#10100f;border-color:#f1eee8}
-html[data-theme="dark"] .chip{background:transparent;border:1px solid #393833;border-radius:2px;color:#c1bbb0}
-html[data-theme="dark"] .chip.active{background:#f1eee8;color:#10100f;border-color:#f1eee8}
-html[data-theme="dark"] .nav{width:100%;max-width:none;gap:0;padding:7px 12px max(7px,env(safe-area-inset-bottom));border:0;border-top:1px solid #393833;border-radius:0;background:rgba(16,16,15,.97);box-shadow:none;backdrop-filter:none}
-html[data-theme="dark"] .bottom{left:0;right:0;bottom:0;padding:0}
-html[data-theme="dark"] .nav button{color:#aaa49a;border-radius:0;font-size:9px}
-html[data-theme="dark"] .nav button.active{background:transparent;color:#fff;box-shadow:inset 0 -2px #c17a61}
-html[data-theme="dark"] .home-mast{grid-template-columns:.9fr 1.1fr;min-height:510px;background:#22211e;border:0;border-radius:0}
-html[data-theme="dark"] .mast-copy{padding:clamp(25px,5vw,62px)}
-html[data-theme="dark"] .mast-copy h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(58px,8vw,104px);font-weight:400;line-height:.86;letter-spacing:-.075em;color:#f1eee8}
-html[data-theme="dark"] .mast-copy h1 em{color:#c17a61;font-style:italic}
-html[data-theme="dark"] .mast-copy p{color:#c0b9ad}
-html[data-theme="dark"] .mast-photo{min-height:510px;background:#292722}
-html[data-theme="dark"] .mast-photo:after{display:none}
-html[data-theme="dark"] .photo-stamp{background:#f1eee8;color:#10100f;border-radius:0;transform:none}
-html[data-theme="dark"] .mast-index{color:#aaa49a}
-html[data-theme="dark"] .home-metrics{border-color:#77736a}
-html[data-theme="dark"] .home-metrics div{border-color:#393833}
-html[data-theme="dark"] .home-metrics strong{font-family:Georgia,serif;font-weight:400}
-html[data-theme="dark"] .home-section-title{border-bottom:1px solid #77736a;padding-bottom:13px}
-html[data-theme="dark"] .home-section-title h2{font-weight:400}
-html[data-theme="dark"] .editorial-categories{gap:12px}
-html[data-theme="dark"] .editorial-categories .quick-card .visual{height:245px}
-html[data-theme="dark"] .home-news-strip{background:#e8e3d9;color:#171715;border-radius:0}
-html[data-theme="dark"] .home-news-strip strong,html[data-theme="dark"] .home-news-strip b{color:#171715}
-html[data-theme="dark"] .home-news-strip span{color:#6c6258}
-html[data-theme="dark"] .inspiration-board{columns:3;column-gap:13px}
-html[data-theme="dark"] .pin-card{margin-bottom:20px}
-html[data-theme="dark"] .pin-image{border-radius:0;background:#242320}
-html[data-theme="dark"] .pin-image:after{display:none}
-html[data-theme="dark"] .pin-save{border-radius:0;background:#f1eee8;color:#10100f;box-shadow:none}
-html[data-theme="dark"] .pin-save.saved{background:#c17a61;color:#10100f}
-html[data-theme="dark"] .pin-style{background:#f1eee8;color:#10100f;border-radius:0}
-html[data-theme="dark"] .pin-source{color:#d69a82}
-html[data-theme="dark"] .sheet{background:#191918;border:1px solid #393833;border-radius:2px;color:#f1eee8;box-shadow:none}
-html[data-theme="dark"] .rowitem,html[data-theme="dark"] .thumb{background:#222220;border-radius:2px;color:#f1eee8}
-html[data-theme="dark"] .empty{background:transparent;border:1px dashed #555148;border-radius:2px}
-html[data-theme="dark"] .brand-mark{background:#242320;border-radius:0}
-@media(max-width:850px){html[data-theme="light"] .home-mast,html[data-theme="dark"] .home-mast{grid-template-columns:1fr;min-height:0}html[data-theme="light"] .mast-copy,html[data-theme="dark"] .mast-copy{padding:32px 23px 27px}html[data-theme="light"] .mast-photo,html[data-theme="dark"] .mast-photo{height:340px;min-height:340px}html[data-theme="light"] .editorial-categories .quick-card .visual,html[data-theme="dark"] .editorial-categories .quick-card .visual{height:180px}html[data-theme="light"] .inspiration-board,html[data-theme="dark"] .inspiration-board{columns:2;column-gap:11px}html[data-theme="light"] .bottom,html[data-theme="dark"] .bottom{bottom:0}}
-@media(max-width:430px){html[data-theme="light"] .mast-copy h1,html[data-theme="dark"] .mast-copy h1{font-size:67px}html[data-theme="light"] .editorial-categories .quick-card .visual,html[data-theme="dark"] .editorial-categories .quick-card .visual{height:154px}}
-
-</style></head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta id="themeColorMeta" name="theme-color" content="#f8f8f5"><title>STYLELAB</title>
+<link rel="stylesheet" href="./redesign.css"></head>
 <body><div class="app">
-<header class="top"><div class="logo">STYLE<span>LAB</span></div><button class="iconbtn" onclick="openModal('profileModal')">◉</button></header>
+<header class="top"><div class="logo"><span class="logo-mark" aria-hidden="true">sl</span>stylelab</div><span class="top-label" id="currentPageLabel">Overview</span><div class="top-actions"><button type="button" class="iconbtn" aria-label="Saved favorites" onclick="go('favorites')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 5.7a5.4 5.4 0 0 0-7.7 0L12 6.8l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7L12 22l8.8-8.6a5.4 5.4 0 0 0 0-7.7Z"/></svg></button><button type="button" class="iconbtn" aria-label="Profile and settings" onclick="openModal('profileModal')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></button></div></header>
 <main>
-<section id="home" class="page active">
-<div class="home-mast"><div class="mast-copy"><div class="eyebrow">THE DAILY STYLE EDIT · 2026</div><h1>STYLE IS<br><em>PERSONAL.</em></h1><p>Dein Space für neue Fits, frische Inspiration und alles, was Fashion bewegt.</p><button class="btn primary" onclick="go('inspiration')">Explore your style <span>↗</span></button></div><div class="mast-photo"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1200&q=90" alt="Streetwear editorial" loading="eager"><span class="photo-stamp">STYLE<br>NOT RULES</span></div><div class="mast-index">01 / DISCOVER YOUR NEXT LOOK</div></div>
-<div class="home-metrics"><div><strong id="countWardrobe">0</strong><span>PIECES IN YOUR CLOSET</span></div><div><strong id="countOutfits">0</strong><span>OUTFITS CREATED</span></div><div><strong id="countSaved">0</strong><span>FAVORITES SAVED</span></div></div>
-<div class="home-section-title"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Explore the lab<span>®</span></h2></div><span class="side-note">YOUR TOOLS<br>YOUR STYLE</span></div>
-<div class="grid quick-grid editorial-categories">
-<div class="card quick-card category-wide" onclick="go('wardrobe')"><div class="visual has-image"><img class="product-image" src="https://image-cdn.hypb.st/https%3A/hypebeast.com/image/2021/11/adobe-kai-0.jpg?cbr=1&fit=max&h=900&q=90&w=1200" alt="Wardrobe collection" loading="lazy"><span class="quick-icon">01 /</span></div><div class="cardbody"><h3>My Wardrobe</h3><p>Your digital closet</p><span class="category-arrow">↗</span></div></div>
-<div class="card quick-card" onclick="go('outfits')"><div class="visual has-image"><img class="product-image" src="https://www.blesstreetwear.com/uploads/a-flat-lay-of-bold-graphic-streetwear-including-a-.jpg" alt="Outfit flat lay" loading="lazy"><span class="quick-icon">02 /</span></div><div class="cardbody"><h3>Outfit Studio</h3><p>Build your combinations</p><span class="category-arrow">↗</span></div></div>
-<div class="card quick-card" onclick="go('studio')"><div class="visual has-image"><img class="product-image" src="https://airfire.com.mx/cdn/shop/files/CANVAS_00041_31676cf5-cf06-46b2-a9a6-6540b7fa182a.jpg?v=1709935814" alt="Sneaker preview" loading="lazy"><span class="quick-icon">03 /</span></div><div class="cardbody"><h3>3D Studio</h3><p>Explore product visuals</p><span class="category-arrow">↗</span></div></div>
-<div class="card quick-card" onclick="go('inspiration')"><div class="visual has-image"><img class="product-image" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=85" alt="Style inspiration" loading="lazy"><span class="quick-icon">04 /</span></div><div class="cardbody"><h3>Style Inspiration</h3><p>Find your next direction</p><span class="category-arrow">↗</span></div></div>
-<div class="card quick-card" onclick="go('myfits')"><div class="visual has-image"><img class="product-image" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900&q=85" alt="Outfit lookbook" loading="lazy"><span class="quick-icon">05 /</span></div><div class="cardbody"><h3>My Fits</h3><p>Your personal lookbook</p><span class="category-arrow">↗</span></div></div>
-<div class="card quick-card" onclick="go('brands')"><div class="visual has-image"><img class="product-image" src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=900&q=85" alt="Fashion brands" loading="lazy"><span class="quick-icon">06 /</span></div><div class="cardbody"><h3>Brand Explorer</h3><p>Discover the labels</p><span class="category-arrow">↗</span></div></div>
-</div>
-<div class="home-section-title trending-title"><div><span class="eyebrow">WHAT'S GETTING ATTENTION</span><h2>Trending preview<span>®</span></h2></div><button class="text-link" onclick="go('discover')">All news ↗</button></div><div id="homeTrending" class="grid"></div>
-<div class="home-news-strip" onclick="go('discover')"><span>THE LATEST IN FASHION</span><strong>News, drops & culture.</strong><b>Explore News ↗</b></div>
-</section>
+<section id="home" class="page active"><div class="home-heading"><div><h1>Your style space</h1><p class="muted">Discover, collect and create.</p></div></div><div class="home-layout"><div class="home-mast"><div class="mast-photo"><img src="./assets/stylelab-editorial.webp" alt="Streetwear editorial featuring an olive jacket and relaxed trousers" fetchpriority="high" width="1360" height="907"></div><div class="mast-copy"><h2>Find your next look.</h2><p>Explore street style, everyday fits and fresh inspiration.</p><button class="btn" type="button" onclick="go('inspiration')">Explore inspiration <svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div><section class="collection" aria-label="Your collection"><h2>Your collection</h2><p class="muted">Everything you saved, in one place.</p><button type="button" class="collection-link" onclick="go('wardrobe')"><span class="collection-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4 5 6l-3 5 4 2v8h12v-8l4-2-3-5-4-2a3 3 0 0 1-6 0Z"/></svg></span><span class="collection-info"><strong>My wardrobe</strong><small><b id="countWardrobe">0</b> pieces</small></span><svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="collection-link" onclick="go('outfits')"><span class="collection-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></span><span class="collection-info"><strong>Outfit studio</strong><small><b id="countOutfits">0</b> outfits</small></span><svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="collection-link" onclick="go('favorites')"><span class="collection-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 5.7a5.4 5.4 0 0 0-7.7 0L12 6.8l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7L12 22l8.8-8.6a5.4 5.4 0 0 0 0-7.7Z"/></svg></span><span class="collection-info"><strong>Favorites</strong><small><b id="countSaved">0</b> products</small></span><svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button class="btn primary" onclick="go('wardrobe');openModal('addModal')"><svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>Add a piece</button></section></div><div class="home-section-title"><h2>More to explore</h2></div><div class="tools-grid"><button type="button" class="tool-card" onclick="go('myfits')"><span class="collection-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg></span><span class="collection-info"><strong>My fits</strong><small>Your personal lookbook</small></span><svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="tool-card" onclick="go('brands')"><span class="collection-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h8l10 10-7 7L4 11V4Z"/><circle cx="8" cy="8" r="1"/></svg></span><span class="collection-info"><strong>Brands</strong><small>Explore the labels</small></span><svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="tool-card" onclick="go('studio')"><span class="collection-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg></span><span class="collection-info"><strong>3D studio</strong><small>Visual preview</small></span><svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button></div><div class="home-section-title"><h2>From the fashion edit</h2><button class="text-link" onclick="go('discover')">View all <svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div><div id="homeTrending" class="grid"></div><button class="home-news-strip" style="width:100%;text-align:left" onclick="go('discover')"><strong>Latest fashion news</strong><span class="text-link">Read the news <svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button></section>
 <section id="discover" class="page"><div class="hero"><div class="eyebrow">FASHION NEWS &amp; TRENDS</div><h1>News<span style="color:var(--accent)">.</span></h1><p>Hyped products, upcoming drops and fashion news from different brands.</p></div><div class="chips" id="discoverFilters"><button class="chip active" data-filter="All">All</button><button class="chip" data-filter="Sneakers">Sneakers</button><button class="chip" data-filter="Clothing">Clothing</button><button class="chip" data-filter="Accessories">Accessories</button><button class="chip" data-filter="News">News</button><button class="chip" data-filter="Drops">Upcoming drops</button></div><div class="sectionhead"><h2>Trending now</h2><span class="score">HYPE FIRST ↗</span></div><div id="discoverGrid" class="grid"></div><div class="sectionhead"><h2>Fashion news</h2><span class="eyebrow">EDITORIAL</span></div><div id="fashionNewsGrid" class="grid"></div><p class="notice" id="newsStatus">Fashion-News werden täglich automatisch aktualisiert. Bisherige Meldungen bleiben erhalten.</p></section>
 <section id="wardrobe" class="page"><div class="hero"><div class="eyebrow">YOUR PERSONAL COLLECTION</div><h1>My Wardrobe<span style="color:var(--accent)">.</span></h1><p>Add your own pieces and organize them in one place. Your entries are stored in this browser on this device.</p><button class="btn primary" onclick="openModal('addModal')">＋ Add clothing</button></div><div class="chips" id="wardrobeFilters"><button class="chip active" data-filter="All">All</button><button class="chip" data-filter="Shoes">Shoes</button><button class="chip" data-filter="Tops">Tops</button><button class="chip" data-filter="Bottoms">Bottoms</button><button class="chip" data-filter="Jackets">Jackets</button><button class="chip" data-filter="Accessories">Accessories</button></div><div id="wardrobeGrid" class="grid"></div></section>
 <section id="outfits" class="page"><div class="hero"><div class="eyebrow">MAKE IT YOURS</div><h1>Outfit Studio<span style="color:var(--accent)">.</span></h1><p>Combine pieces from your wardrobe and save your looks.</p></div><div class="panel"><h3>Create a new outfit</h3><div class="formrow"><input id="outfitName" class="field" placeholder="Outfit name (e.g. All black)"></div><div id="outfitChoices" class="list"></div><div class="formrow"><button class="btn primary" onclick="saveOutfit()">Save outfit</button></div></div><div class="sectionhead"><h2>Saved outfits</h2></div><div id="outfitList" class="list"></div></section>
@@ -494,12 +15,12 @@ html[data-theme="dark"] .brand-mark{background:#242320;border-radius:0}
 <section id="myfits" class="page"><div class="hero"><div class="eyebrow">YOUR PERSONAL LOOKBOOK</div><h1>My Fits<span style="color:var(--accent)">.</span></h1><p>Save photos of your own outfits in a private gallery on this device.</p></div><div class="panel"><h3>Add a fit</h3><div class="formrow"><input id="fitName" class="field" placeholder="Outfit name (e.g. Everyday black)"></div><div class="formrow"><input id="fitPhoto" class="field" type="file" accept="image/*"></div><button class="btn primary" onclick="addFit()">＋ Save my fit</button><p class="notice">Photos stay in this browser on this device. Choose reasonably small images.</p></div><div class="sectionhead"><h2>My lookbook</h2></div><div id="myFitsGrid" class="grid"></div></section>
 <section id="brands" class="page"><div class="hero"><div class="eyebrow">DISCOVER THE LABELS</div><h1>Brand Explorer<span style="color:var(--accent)">.</span></h1><p>Explore established labels and streetwear brands. Open their official websites to learn more.</p></div><div class="formrow"><input id="brandSearch" class="field" placeholder="Search brands..." oninput="renderBrandExplorer()"></div><div id="brandExplorerGrid" class="grid"></div></section>
 <section id="favorites" class="page"><div class="hero"><div class="eyebrow">YOUR COLLECTION</div><h1>Favorites<span style="color:var(--accent)">.</span></h1><p>Products and inspiration you want to keep.</p></div><div id="favoritesGrid" class="grid"></div></section>
-<section id="profile" class="page"><div class="hero"><div class="eyebrow">PERSONALIZE YOUR EXPERIENCE</div><h1>My Style<span style="color:var(--accent)">.</span></h1><p>Set your fashion preferences.</p></div><div class="panel"><h3>Favorite style directions</h3><div class="chips" id="styleChips"><button class="chip" data-style="Streetwear">Streetwear</button><button class="chip" data-style="Minimal">Minimal</button><button class="chip" data-style="Luxury">Luxury</button><button class="chip" data-style="Techwear">Techwear</button><button class="chip" data-style="Vintage">Vintage</button><button class="chip" data-style="Casual">Casual</button></div><h3 style="margin-top:22px">Favorite brands</h3><div class="formrow"><input id="brandInput" class="field" placeholder="Add a brand"><button class="btn" onclick="addBrand()">Add</button></div><div id="brandList" class="chips"></div></div><div class="panel" style="margin-top:14px"><h3>Appearance</h3><p class="notice">Wähle, wie STYLELAB aussehen soll. Deine Auswahl wird auf diesem Gerät gespeichert.</p><button class="btn primary" id="themeToggle" onclick="toggleTheme()">🌙 Nachtmodus aktivieren</button><p class="notice" id="themeStatus" style="margin-bottom:0">Aktuell: Tagmodus</p></div><div class="panel" style="margin-top:14px"><h3>Data & privacy</h3><p class="notice">Wardrobe items, outfits and preferences are stored locally in this browser using local storage. They are not uploaded to this GitHub repository. Clearing browser data can remove them, so an export/backup feature is planned.</p><div class="formrow"><button class="btn small" onclick="exportData()">Backup exportieren</button><button class="btn small" onclick="document.getElementById('importBackup').click()">Backup importieren</button><input id="importBackup" type="file" accept="application/json,.json" class="hide" onchange="importData(this)"></div><p class="notice" id="backupStatus">Du kannst deine gespeicherten Outfits, Kleidungsstücke und Einstellungen sichern und auf diesem Gerät wiederherstellen.</p></div></section>
+<section id="profile" class="page"><div class="hero"><div class="eyebrow">PERSONALIZE YOUR EXPERIENCE</div><h1>My Style<span style="color:var(--accent)">.</span></h1><p>Set your fashion preferences.</p></div><div class="panel"><h3>Favorite style directions</h3><div class="chips" id="styleChips"><button class="chip" data-style="Streetwear">Streetwear</button><button class="chip" data-style="Minimal">Minimal</button><button class="chip" data-style="Luxury">Luxury</button><button class="chip" data-style="Techwear">Techwear</button><button class="chip" data-style="Vintage">Vintage</button><button class="chip" data-style="Casual">Casual</button></div><h3 style="margin-top:22px">Favorite brands</h3><div class="formrow"><input id="brandInput" class="field" placeholder="Add a brand"><button class="btn" onclick="addBrand()">Add</button></div><div id="brandList" class="chips"></div></div><div class="panel" style="margin-top:14px"><h3>Appearance</h3><p class="notice">Wähle, wie STYLELAB aussehen soll. Deine Auswahl wird auf diesem Gerät gespeichert.</p><button class="btn primary" id="themeToggle" onclick="toggleTheme()">Nachtmodus aktivieren</button><p class="notice" id="themeStatus" style="margin-bottom:0">Aktuell: Tagmodus</p></div><div class="panel" style="margin-top:14px"><h3>Data & privacy</h3><p class="notice">Wardrobe items, outfits and preferences are stored locally in this browser using local storage. They are not uploaded to this GitHub repository. Clearing browser data can remove them. Export a backup below to keep a copy.</p><div class="formrow"><button class="btn small" onclick="exportData()">Backup exportieren</button><button class="btn small" onclick="document.getElementById('importBackup').click()">Backup importieren</button><input id="importBackup" type="file" accept="application/json,.json" class="hide" onchange="importData(this)"></div><p class="notice" id="backupStatus">Du kannst deine gespeicherten Outfits, Kleidungsstücke und Einstellungen sichern und auf diesem Gerät wiederherstellen.</p></div></section>
 </main></div>
-<nav class="bottom"><div class="nav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="discover"><span>◉</span>News</button><button data-page="wardrobe"><span>▧</span>Wardrobe</button><button data-page="outfits"><span>◈</span>Outfits</button><button data-page="profile"><span>○</span>Profile</button></div></nav>
-<div class="modal" id="addModal"><div class="sheet"><button class="x" onclick="closeModal('addModal')">×</button><h2>Add clothing</h2><p class="notice">Add a piece to your personal wardrobe.</p><div class="formrow"><input id="itemName" class="field" placeholder="Name (e.g. Black hoodie)"></div><div class="formrow"><input id="itemBrand" class="field" placeholder="Brand (optional)"></div><div class="formrow"><select id="itemCategory" class="field"><option>Shoes</option><option>Tops</option><option>Bottoms</option><option>Jackets</option><option>Accessories</option></select></div><div class="formrow"><input id="itemColor" class="field" placeholder="Color (optional)"></div><div class="formrow"><input id="itemPhoto" type="file" accept="image/*" class="field"></div><button class="btn primary" onclick="addItem()">Save item</button></div></div>
-<div class="modal" id="profileModal"><div class="sheet"><button class="x" onclick="closeModal('profileModal')">×</button><h2>STYLELAB</h2><p class="muted">Your personal fashion space.</p><button class="btn" onclick="closeModal('profileModal');go('profile')">My Style & settings</button></div></div>
-<div class="modal" id="productModal"><div class="sheet"><button class="x" onclick="closeModal('productModal')">×</button><div id="productDetail"></div></div></div>
+<nav class="bottom" aria-label="Main navigation"><div class="rail-brand"><div class="logo"><span class="logo-mark" aria-hidden="true">sl</span>stylelab</div></div><div class="nav"><span class="nav-label">Explore</span><button type="button" class="active" data-page="home" aria-current="page"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg><span>Home</span></button><button type="button" class="" data-page="discover"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>News</span></button><button type="button" class="" data-page="inspiration"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg><span>Inspiration</span></button><button type="button" class="desktop-only " data-page="brands"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h8l10 10-7 7L4 11V4Z"/><circle cx="8" cy="8" r="1"/></svg><span>Brands</span></button><span class="nav-label">My collection</span><button type="button" class="" data-page="wardrobe"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4 5 6l-3 5 4 2v8h12v-8l4-2-3-5-4-2a3 3 0 0 1-6 0Z"/></svg><span>Wardrobe</span></button><button type="button" class="" data-page="outfits"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg><span>Outfits</span></button><button type="button" class="desktop-only " data-page="myfits"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg><span>My fits</span></button><button type="button" class="desktop-only " data-page="favorites"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 5.7a5.4 5.4 0 0 0-7.7 0L12 6.8l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7L12 22l8.8-8.6a5.4 5.4 0 0 0 0-7.7Z"/></svg><span>Favorites</span></button><button type="button" class="desktop-only " data-page="studio"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><span>3D studio</span></button><button type="button" class="desktop-only " data-page="profile"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>Settings</span></button></div></nav>
+<div class="modal" id="addModal" role="dialog" aria-modal="true" aria-label="Add clothing"><div class="sheet"><button class="x" aria-label="Close" onclick="closeModal('addModal')">×</button><h2>Add clothing</h2><p class="notice">Add a piece to your personal wardrobe.</p><div class="formrow"><input id="itemName" class="field" placeholder="Name (e.g. Black hoodie)"></div><div class="formrow"><input id="itemBrand" class="field" placeholder="Brand (optional)"></div><div class="formrow"><select id="itemCategory" class="field"><option>Shoes</option><option>Tops</option><option>Bottoms</option><option>Jackets</option><option>Accessories</option></select></div><div class="formrow"><input id="itemColor" class="field" placeholder="Color (optional)"></div><div class="formrow"><input id="itemPhoto" type="file" accept="image/*" class="field"></div><button class="btn primary" onclick="addItem()">Save item</button></div></div>
+<div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-label="Your account"><div class="sheet"><button class="x" aria-label="Close" onclick="closeModal('profileModal')">×</button><h2>Your style</h2><div class="menu-list"><button type="button" class="btn" onclick="closeModal('profileModal');go('profile')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>Settings & preferences<svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="btn" onclick="closeModal('profileModal');go('favorites')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 5.7a5.4 5.4 0 0 0-7.7 0L12 6.8l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7L12 22l8.8-8.6a5.4 5.4 0 0 0 0-7.7Z"/></svg>Saved products<svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="btn" onclick="closeModal('profileModal');go('myfits')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg>My fits<svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="btn" onclick="closeModal('profileModal');go('brands')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h8l10 10-7 7L4 11V4Z"/><circle cx="8" cy="8" r="1"/></svg>Brand explorer<svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="btn" onclick="closeModal('profileModal');go('studio')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>3D studio<svg class="ui-icon s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button></div></div></div>
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details"><div class="sheet"><button class="x" aria-label="Close" onclick="closeModal('productModal')">×</button><div id="productDetail"></div></div></div>
 <script>
 const demo=[
 {id:'d1',name:'PUMA x STAPLE Gidra',brand:'PUMA',category:'Sneakers',type:'product',score:96,symbol:'◒',status:'Sneaker editorial',img:'https://cdn.shopify.com/s/files/1/0099/5232/9785/files/LE_LAUNCH_PUMA_STAPLE_3_1024x1024.jpg?v=1680065175',source:'https://limitededt.in/blogs/launches/puma-staple-gidra-collection'},
@@ -521,19 +42,23 @@ const productDetails={
  d7:{description:'Fashion-Editorial. Der Artikel behandelt eine Kollektion und ist als News-/Inspirationseintrag gedacht.',release:'Artikel/News – kein Produkt-Release',price:'Kein Produktpreis angegeben',official:'https://www.vogue.es/'}
 };
 let wardrobe=JSON.parse(localStorage.getItem('sl_wardrobe')||'[]'),outfits=JSON.parse(localStorage.getItem('sl_outfits')||'[]'),favorites=JSON.parse(localStorage.getItem('sl_favs')||'[]'),plans=JSON.parse(localStorage.getItem('sl_plans')||'[]'),inspirationSaved=JSON.parse(localStorage.getItem('sl_inspiration')||'[]'),myFits=JSON.parse(localStorage.getItem('sl_myfits')||'[]'),styles=JSON.parse(localStorage.getItem('sl_styles')||'[]'),brands=JSON.parse(localStorage.getItem('sl_brands')||'[]'),wf='All',df='All',month=new Date();
-let currentTheme=localStorage.getItem('sl_theme')||'dark';
-function applyTheme(){document.documentElement.dataset.theme=currentTheme;const b=document.getElementById('themeToggle');const s=document.getElementById('themeStatus');const meta=document.getElementById('themeColorMeta');if(meta)meta.content=currentTheme==='dark'?'#0c111b':'#f4f6fb';if(b)b.textContent=currentTheme==='dark'?'☀️ Tagmodus aktivieren':'🌙 Nachtmodus aktivieren';if(s)s.textContent=currentTheme==='dark'?'Aktuell: Nachtmodus':'Aktuell: Tagmodus'}
+let currentTheme=localStorage.getItem('sl_theme')||'light';
+function applyTheme(){document.documentElement.dataset.theme=currentTheme;const b=document.getElementById('themeToggle');const s=document.getElementById('themeStatus');const meta=document.getElementById('themeColorMeta');if(meta)meta.content=currentTheme==='dark'?'#171b18':'#f8f8f5';if(b)b.textContent=currentTheme==='dark'?'Tagmodus aktivieren':'Nachtmodus aktivieren';if(s)s.textContent=currentTheme==='dark'?'Aktuell: Nachtmodus':'Aktuell: Tagmodus'}
 function toggleTheme(){currentTheme=currentTheme==='dark'?'light':'dark';localStorage.setItem('sl_theme',currentTheme);applyTheme()}
 function persist(){localStorage.setItem('sl_wardrobe',JSON.stringify(wardrobe));localStorage.setItem('sl_outfits',JSON.stringify(outfits));localStorage.setItem('sl_favs',JSON.stringify(favorites));localStorage.setItem('sl_plans',JSON.stringify(plans));localStorage.setItem('sl_inspiration',JSON.stringify(inspirationSaved));localStorage.setItem('sl_myfits',JSON.stringify(myFits));localStorage.setItem('sl_styles',JSON.stringify(styles));localStorage.setItem('sl_brands',JSON.stringify(brands));render()}
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);if(id==='profile')renderProfile();if(id==='inspiration')renderInspiration();if(id==='myfits')renderFits();if(id==='brands')renderBrandExplorer()}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const title=document.querySelector('#'+id+' h1');const label=document.getElementById('currentPageLabel');if(label)label.textContent=id==='home'?'Overview':(title?.textContent.replace(/\.$/,'')||'STYLELAB');window.scrollTo(0,0);if(id==='profile')renderProfile();if(id==='inspiration')renderInspiration();if(id==='myfits')renderFits();if(id==='brands')renderBrandExplorer()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-function openModal(id){document.getElementById(id).classList.add('show')}function closeModal(id){document.getElementById(id).classList.remove('show')}
-function visual(symbol,tag='',img=''){return '<div class="visual '+(img?'has-image':'')+'">'+(img?'<img class="product-image" src="'+img+'" alt="Fashion product image" loading="lazy" onerror="this.remove();this.parentElement.classList.remove(\'has-image\')">':'<span class="symbol">'+symbol+'</span>')+'<span class="tag">'+tag+'</span></div>'}
+let previousFocus=null;
+function openModal(id){previousFocus=document.activeElement;const modal=document.getElementById(id);modal.classList.add('show');document.body.style.overflow='hidden';modal.querySelector('.x')?.focus()}
+function closeModal(id){document.getElementById(id).classList.remove('show');document.body.style.overflow='';previousFocus?.focus?.()}
+document.querySelectorAll('.modal').forEach(modal=>modal.addEventListener('click',event=>{if(event.target===modal)closeModal(modal.id)}));
+document.addEventListener('keydown',event=>{const modal=document.querySelector('.modal.show');if(!modal)return;if(event.key==='Escape'){event.preventDefault();closeModal(modal.id)}if(event.key==='Tab'){const elements=[...modal.querySelectorAll('button,a[href],input,select,[tabindex="0"]')].filter(el=>!el.disabled&&el.getClientRects().length);if(!elements.length)return;const first=elements[0],last=elements[elements.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
+function visual(symbol,tag='',img=''){return '<div class="visual '+(img?'has-image':'')+'">'+(img?'<span class="symbol" aria-hidden="true">'+symbol+'</span><img class="product-image" src="'+img+'" alt="Fashion product image" loading="lazy" onerror="this.parentElement.classList.remove(\'has-image\');this.remove()">':'<span class="symbol">'+symbol+'</span>')+'<span class="tag">'+tag+'</span></div>'}
 function productCard(p){
  let on=favorites.includes(p.id);
  return `<article class="card" role="button" tabindex="0" onclick="openProduct('${p.id}')" onkeydown="if(event.key==='Enter')openProduct('${p.id}')">`+
  visual(p.symbol,p.type==='news'?'NEWS':p.category.toUpperCase(),p.img)+
- `<div class="cardbody"><div class="score">HYPE INDEX · ${p.score}</div><h3 style="margin-top:7px">${p.name}</h3><p>${p.brand} · ${p.status}</p><div class="cardfoot"><span class="muted" style="font-size:11px">${p.category}</span><button class="heart ${on?'on':''}" onclick="event.stopPropagation();toggleFav('${p.id}')">${on?'♥':'♡'}</button></div><span style="display:inline-block;margin-top:10px;color:#aaa;font-size:10px">Details ansehen ↗</span></div></article>`;
+ `<div class="cardbody"><div class="score">HYPE INDEX · ${p.score}</div><h3 style="margin-top:7px">${p.name}</h3><p>${p.brand} · ${p.status}</p><div class="cardfoot"><span class="muted" style="font-size:11px">${p.category}</span><button class="heart ${on?'on':''}" onclick="event.stopPropagation();toggleFav('${p.id}')">${on?'♥':'♡'}</button></div><span style="display:inline-block;margin-top:10px;color:var(--muted);font-size:11px">Details ansehen ↗</span></div></article>`;
 }
 function openProduct(id){
  let p=demo.find(x=>x.id===id);if(!p)return;
@@ -551,7 +76,7 @@ function renderFashionNews(){
   const link=/^https:\/\//.test(item.link||'')?escapeNews(item.link):'#';
   const date=item.published?new Date(item.published).toLocaleDateString('de-DE'):'';
   const image=/^https:\/\//.test(item.image||'')?'<div class="visual has-image"><img class="product-image" src="'+escapeNews(item.image)+'" alt="" loading="lazy" onerror="this.parentElement.style.display=\'none\'"></div>':'<div class="visual"><span class="symbol">✳</span></div>';
-  return '<a class="card news-card" href="'+link+'" target="_blank" rel="noopener noreferrer">'+image+'<div class="cardbody"><div class="score">FASHION NEWS</div><h3 style="margin-top:7px">'+title+'</h3><p>'+summary+'</p><div class="news-meta"><span>'+source+'</span><span>'+date+'</span></div><span style="display:inline-block;margin-top:10px;color:#aaa;font-size:10px">Artikel lesen ↗</span></div></a>';
+  return '<a class="card news-card" href="'+link+'" target="_blank" rel="noopener noreferrer">'+image+'<div class="cardbody"><div class="score">FASHION NEWS</div><h3 style="margin-top:7px">'+title+'</h3><p>'+summary+'</p><div class="news-meta"><span>'+source+'</span><span>'+date+'</span></div><span style="display:inline-block;margin-top:10px;color:var(--muted);font-size:11px">Artikel lesen ↗</span></div></a>';
  }).join('');
  const status=document.getElementById('newsStatus');
  if(status)status.textContent=fashionNews.length+' gespeicherte Meldungen · automatische Aktualisierung täglich. Wenn nichts Neues erscheint, bleiben die bisherigen Meldungen erhalten.';
