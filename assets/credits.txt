@@ -1,0 +1,21 @@
+STYLELAB 3D Studio — Asset Credits
+Meshes and textures adapted from MakeHuman Community assets (CC0 1.0).
+Base mesh / targets: MakeHuman Team, Data Collection AB, Joel Palmius and Jonas Hauquier.
+Source repository: https://github.com/makehumancommunity/makehuman
+License: https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.ASSETS.md
+System assets: https://www.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+CC0 shirts: https://www.makehumancommunity.org/assets/assetpacks/shirts01.html
+CC0 pants: https://www.makehumancommunity.org/assets/assetpacks/pants01.html
+Individual CC0 assets: Polo Shirt (namuhekam); Fisherman Sweater, Wool Pants, Harem Pants (Margaret Toigo); Cargo Pants, Jean Shorts (Cortu Johnstone); Crude T-Shirt Male (Elvaerwyn).
+
+CC BY assets from the Shirts 02 pack:
+Source: https://download.makehumancommunity.org/assets/assetpacks/shirts02.html
+- Elvaerwyn: elvs_hooded_sweat_jacket1 and elvs_male_shirt_untucked_bd1
+- Mindfront: mindfront_cardigan_long_open_front
+The pack identifies these as CC BY. License: https://creativecommons.org/licenses/by/4.0/
+Modifications: refitted to the avatar, posed, mesh triangulation/quantization, recolored and resized textures, separated some garment components, and added interactive material controls. Asset creator credit does not imply endorsement.
+Three.js r160 by the Three.js authors, MIT; see LICENSE-three.txt.
+Individual CC BY source pages:
+https://www.makehumancommunity.org/node/1450
+https://www.makehumancommunity.org/node/1800
+https://www.makehumancommunity.org/node/1528
