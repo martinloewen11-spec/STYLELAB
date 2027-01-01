@@ -19,6 +19,7 @@ const makeState=(p='street')=>({parts:Object.fromEntries(Object.entries(preset[p
 const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 let state=load('stylelab.3d.current.v1',makeState()),saved=load('stylelab.3d.saved.v1',[]);if(!state.parts||!Object.keys(modes).every(k=>state.parts[k]))state=makeState();
+const part=k=>state.parts[k];
 if(state.skin==='#b6a48e')state.skin='#e5c4a8';
 let angle=.23,pitch=.02,zoom=1,spin=false,last=0,pointer=null;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
